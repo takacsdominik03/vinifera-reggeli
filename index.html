@@ -1,0 +1,3497 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinifera Hotel - Reggeli Pult</title>
+    <style>
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #1c221a; color: #f3f4f1; margin: 0; padding: 15px; }
+        
+        .brand-header {
+            text-align: center;
+            margin-bottom: 14px;
+            padding: 16px;
+            background: rgba(44, 53, 40, 0.6);
+            border: 1px solid rgba(163, 177, 138, 0.4);
+            border-radius: 20px;
+        }
+        .brand-logo-svg {
+            width: 44px;
+            height: 62px;
+            margin: 0 auto 6px;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.25));
+        }
+        .brand-title { font-size: 11px; letter-spacing: 4px; color: #a3b18a; text-transform: uppercase; margin-bottom: 3px; }
+        .brand-name { font-size: 22px; letter-spacing: 3px; color: #d4af37; font-weight: 300; text-transform: uppercase; }
+        .brand-sub { font-size: 10px; letter-spacing: 5px; color: #8f9e77; margin-top: 3px; text-transform: uppercase; }
+
+        .date-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(20, 27, 18, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+        .date-today-main {
+            font-weight: 800;
+            color: #fde047;
+        }
+        .breakfast-window-pill {
+            background: rgba(44, 53, 40, 0.85);
+            border: 1px solid rgba(163, 177, 138, 0.45);
+            color: #dcfce7;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .under-buttons-crest {
+            margin: 8px auto 18px;
+            padding: 10px 0 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.16;
+            user-select: none;
+            pointer-events: none;
+        }
+        .under-buttons-crest-svg {
+            width: 150px;
+            height: 212px;
+            display: block;
+        }
+        .under-buttons-crest-label {
+            margin-top: 6px;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: #d4af37;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .brand-footer {
+            margin-top: 26px;
+            margin-bottom: 10px;
+            padding: 18px 14px;
+            text-align: center;
+            border-top: 1px solid rgba(163, 177, 138, 0.2);
+            opacity: 0.30;
+            transition: opacity 0.2s ease;
+            user-select: none;
+            pointer-events: none;
+        }
+        .footer-crest-svg {
+            width: 30px;
+            height: 42px;
+            margin: 0 auto 6px;
+            display: block;
+        }
+        .footer-hotel-line {
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .footer-main-line {
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: #e6d399;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+        .footer-sub-line {
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: #a3b18a;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+        .footer-stars-line {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .container { max-width: 600px; margin: 0 auto; }
+
+        .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+        .btn-item { 
+            background: rgba(44, 53, 40, 0.5);
+            border: 1px solid rgba(163, 177, 138, 0.4);
+            border-radius: 16px; 
+            padding: 16px 12px; 
+            font-size: 15px; 
+            color: #ffffff; 
+            text-align: center; 
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            touch-action: manipulation;
+        }
+        .btn-item span.icon { font-size: 28px; margin-bottom: 6px; }
+
+        .live-batch-bar {
+            display: none;
+            background: #141b12;
+            border: 2px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #f3f4f1;
+            line-height: 1.5;
+        }
+        .live-batch-bar b { color: #fde047; font-size: 17px; font-weight: 900; }
+        .poached-split-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(163, 177, 138, 0.22);
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+        .poached-split .prev-tag { color: #93c5fd; font-weight: 800; }
+        .poached-split .new-tag { color: #4ade80; font-weight: 800; }
+        .btn-in-water {
+            background: rgba(21, 128, 61, 0.35);
+            border: 1px solid #4ade80;
+            color: #bbf7d0;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-in-water:active {
+            background: #15803d;
+            color: #ffffff;
+        }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); justify-content: center; align-items: flex-start; padding: 10px; z-index: 100; overflow-y: auto; }
+        .modal-content { 
+            background: #182016;
+            width: 100%; 
+            max-width: 480px; 
+            border-radius: 20px; 
+            padding: 16px; 
+            border: 1px solid rgba(163, 177, 138, 0.6); 
+            max-height: calc(100vh - 20px); 
+            overflow-y: auto; 
+        }
+        .modal-content h2 { margin-top: 0; font-size: 18px; color: #d4af37; text-align: center; margin-bottom: 12px; }
+        .section-title { font-size: 11px; color: #a3b18a; margin: 12px 0 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; }
+        
+        .modal-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(163, 177, 138, 0.25);
+        }
+        .modal-item-btn {
+            background: rgba(44, 53, 40, 0.5);
+            border: 1px solid rgba(163, 177, 138, 0.3);
+            color: #ccc;
+            padding: 8px 4px;
+            border-radius: 10px;
+            font-size: 11px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            touch-action: manipulation;
+        }
+        .modal-item-btn span { font-size: 16px; }
+        .modal-item-btn.active { background: #d4af37; color: #000; font-weight: bold; border-color: #d4af37; }
+        .modal-item-btn.swap-target-hint {
+            border-color: #f59e0b;
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.35);
+        }
+
+        .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+        .options-grid.numbers { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .options-grid.doneness-row { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+        
+        .opt-btn { 
+            background: rgba(44, 53, 40, 0.4);
+            border: 1px solid rgba(163, 177, 138, 0.3);
+            border-radius: 10px; 
+            padding: 10px 4px; 
+            color: #e0e0e0; 
+            font-size: 12px; 
+            text-align: center; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 3px; 
+            min-height: 40px;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .opt-btn.selected { background: #d4af37 !important; color: #000000 !important; font-weight: bold !important; border-color: #d4af37 !important; }
+
+        .opt-btn.sos-toggle { background: rgba(185, 28, 28, 0.3); border-color: #ef4444; color: #f87171; font-weight: bold; }
+        .opt-btn.sos-toggle.selected { background: #dc2626 !important; border-color: #fff !important; color: #fff !important; box-shadow: 0 0 12px rgba(220, 38, 38, 0.8); }
+
+        .opt-btn.room-toggle { background: rgba(2, 132, 199, 0.3); border-color: #38bdf8; color: #38bdf8; font-weight: bold; }
+        .opt-btn.room-toggle.selected { background: #0284c7 !important; border-color: #fff !important; color: #fff !important; box-shadow: 0 0 12px rgba(2, 132, 199, 0.8); }
+
+        .multi-items-box {
+            background: rgba(30, 38, 27, 0.9);
+            border: 1px dashed #d4af37;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+        .multi-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: rgba(44, 53, 40, 0.85);
+            padding: 9px 10px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            border: 1px solid rgba(163, 177, 138, 0.3);
+            font-size: 11px;
+            gap: 8px;
+        }
+        .multi-item-row:last-child { margin-bottom: 0; }
+        .multi-item-row.swapping {
+            background: rgba(120, 53, 15, 0.55);
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+        }
+        .multi-item-info { flex: 1; word-break: break-word; color: #f3f4f1; line-height: 1.4; }
+        .multi-item-detail {
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid rgba(163, 177, 138, 0.22);
+            color: #bbf7d0;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .swap-banner {
+            margin-top: 6px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid #fbbf24;
+            color: #fde047;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .swap-mode-toggle-btn {
+            background: rgba(2, 132, 199, 0.45);
+            color: #e0f2fe;
+            border: 1px solid #38bdf8;
+            border-radius: 4px;
+            padding: 2px 7px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .multi-item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .btn-cart-edit { background: #3b82f6; color: #fff; border: none; padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .btn-cart-swap-keep { background: #d97706; color: #fff; border: none; padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .btn-cart-swap-clean { background: #7c3aed; color: #fff; border: none; padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .btn-cart-swap.active { background: #f59e0b; color: #000; box-shadow: 0 0 8px rgba(245, 158, 11, 0.7); }
+        .btn-cart-del { background: #dc2626; color: #fff; border: none; padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: bold; }
+
+        .partial-toppings-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .partial-toppings-header {
+            font-size: 12px;
+            font-weight: 800;
+            color: #7dd3fc;
+            margin-bottom: 7px;
+        }
+        .topping-slot-card {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(163, 177, 138, 0.35);
+            border-radius: 10px;
+            padding: 9px;
+            margin-top: 8px;
+        }
+        .topping-slot-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fde047;
+            margin-bottom: 6px;
+        }
+
+        .categories-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+        .category-box {
+            background: rgba(30, 38, 27, 0.6);
+            border: 1px solid rgba(163, 177, 138, 0.25);
+            border-radius: 10px;
+            padding: 6px;
+        }
+        .category-title { font-size: 10px; font-weight: bold; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .category-title.veg { color: #a3b18a; }
+        .category-title.meat { color: #e9c46a; }
+        .category-grid { display: flex; flex-direction: column; gap: 4px; }
+
+        .opt-btn.topping-btn { 
+            background: rgba(44, 53, 40, 0.7); 
+            border: 1px solid rgba(163, 177, 138, 0.4); 
+            color: #d1d5db; 
+            font-size: 12px; 
+            padding: 9px 4px; 
+            min-height: 38px; 
+            font-weight: 600; 
+        }
+        .opt-btn.topping-btn.selected {
+            background: #15803d !important;
+            color: #ffffff !important;
+            border: 2px solid #4ade80 !important;
+            font-weight: 900 !important;
+            box-shadow: 0 0 12px rgba(21, 128, 61, 0.8);
+        }
+
+        .opt-btn.veg-hagyma { background: rgba(120, 53, 15, 0.5); border-color: #d97706; color: #f3f4f1; }
+        .opt-btn.veg-gomba { background: rgba(69, 26, 3, 0.5); border-color: #b45309; color: #f3f4f1; }
+        .opt-btn.veg-paprika { background: rgba(6, 95, 70, 0.5); border-color: #34d399; color: #f3f4f1; }
+        .opt-btn.veg-paradicsom { background: rgba(153, 27, 27, 0.5); border-color: #f87171; color: #f3f4f1; }
+        .opt-btn.veg-petrezselyem { background: rgba(34, 197, 94, 0.35); border-color: #4ade80; color: #f3f4f1; }
+        .opt-btn.veg-spenot { background: rgba(6, 78, 59, 0.85); border-color: #10b981; color: #ecfdf5; }
+        .opt-btn.veg-spenot.selected { background: #064e3b !important; border: 2px solid #34d399 !important; box-shadow: 0 0 12px rgba(16, 185, 129, 0.85); }
+
+        .opt-btn.meat-bacon { background: rgba(153, 27, 27, 0.4); border-color: #f87171; color: #f3f4f1; }
+        .opt-btn.meat-sonka { background: rgba(190, 24, 93, 0.4); border-color: #f472b6; color: #f3f4f1; }
+        .opt-btn.meat-kolbasz { background: rgba(146, 64, 14, 0.4); border-color: #fbbf24; color: #f3f4f1; }
+        .opt-btn.meat-sajt { background: rgba(161, 98, 7, 0.4); border-color: #facc15; color: #f3f4f1; }
+
+        .ben-spinach-quick-btn {
+            margin-top: 6px;
+            width: 100%;
+            background: #064e3b;
+            border: 1.5px solid #10b981;
+            border-radius: 10px;
+            padding: 9px 10px;
+            color: #ecfdf5;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            user-select: none;
+        }
+        .ben-spinach-quick-btn:active {
+            background: #047857;
+            border-color: #6ee7b7;
+        }
+
+        .custom-buffet-box {
+            margin-top: 8px;
+            background: rgba(20, 27, 18, 0.85);
+            border: 1px dashed #38bdf8;
+            border-radius: 10px;
+            padding: 8px;
+        }
+        .custom-buffet-presets {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-bottom: 7px;
+        }
+        .custom-preset-btn {
+            background: rgba(44, 53, 40, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 7px 6px;
+            color: #e0f2fe;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+        }
+        .custom-preset-btn.active {
+            background: #0284c7 !important;
+            color: #ffffff !important;
+            border-color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+        .custom-buffet-input {
+            width: 100%;
+            background: rgba(44, 53, 40, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: #ffffff;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .opt-btn.ben-opt {
+            opacity: 0.55;
+            transition: all 0.15s ease;
+        }
+        .opt-btn.ben-opt.selected {
+            opacity: 1 !important;
+            transform: scale(1.02);
+            border: 2.5px solid #ffffff !important;
+            font-weight: 900 !important;
+        }
+
+        .opt-btn.ben-lazacos { background: #0284c7 !important; color: #ffffff !important; border-color: #38bdf8; font-weight: bold; }
+        .opt-btn.ben-lazacos.selected { background: #0369a1 !important; box-shadow: 0 0 12px rgba(2,132,199,0.9); }
+
+        .opt-btn.ben-baconos { background: #dc2626 !important; color: #ffffff !important; border-color: #f87171; font-weight: bold; }
+        .opt-btn.ben-baconos.selected { background: #b91c1c !important; box-shadow: 0 0 12px rgba(220,38,38,0.9); }
+
+        .opt-btn.ben-forester { background: #78350f !important; color: #ffffff !important; border-color: #d97706; font-weight: bold; }
+        .opt-btn.ben-forester.selected { background: #451a03 !important; box-shadow: 0 0 12px rgba(217,119,6,0.9); }
+
+        .opt-btn.ben-sima { background: rgba(255, 255, 255, 0.12) !important; color: #ffffff !important; border: 2px solid rgba(255, 255, 255, 0.35) !important; font-weight: bold; }
+        .opt-btn.ben-sima.selected { background: #ffffff !important; color: #000000 !important; border-color: #ffffff !important; box-shadow: 0 0 10px rgba(255,255,255,0.8); }
+
+        .opt-btn.ben-gf { background: #b45309 !important; color: #fff !important; border: 2px solid #fbbf24 !important; font-weight: bold; }
+        .opt-btn.ben-gf.selected { background: #92400e !important; border-color: #fff !important; box-shadow: 0 0 10px rgba(180,83,9,0.8); }
+
+        .kitchen-row-lazacos { background: rgba(2, 132, 199, 0.3) !important; border-left: 5px solid #0284c7 !important; }
+        .kitchen-row-baconos { background: rgba(220, 38, 38, 0.3) !important; border-left: 5px solid #dc2626 !important; }
+        .kitchen-row-forester { background: rgba(120, 53, 15, 0.35) !important; border-left: 5px solid #d97706 !important; }
+        .kitchen-row-combo { background: rgba(139, 92, 246, 0.32) !important; border-left: 5px solid #a78bfa !important; }
+        .kitchen-row-sima { background: rgba(255, 255, 255, 0.1) !important; border-left: 5px solid #ffffff !important; }
+
+        .kitchen-row-egg { background: rgba(44, 53, 40, 0.6) !important; border-left: 5px solid #a3b18a !important; margin: 4px 0; padding: 6px 10px; border-radius: 6px; }
+
+        .sub-person-box {
+            background: rgba(30, 38, 27, 0.7);
+            border: 1px solid rgba(163, 177, 138, 0.4);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+        .sub-person-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .sub-person-title { font-size: 13px; color: #facc15; font-weight: bold; }
+        .same-group-btn {
+            background: rgba(44, 53, 40, 0.8);
+            border: 1px solid rgba(163, 177, 138, 0.45);
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .same-group-btn.active {
+            background: #2563eb;
+            border-color: #93c5fd;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.65);
+        }
+
+        .empty-dish-hint {
+            background: rgba(2, 132, 199, 0.18);
+            border: 1px dashed #38bdf8;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            color: #bae6fd;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 10px 0 14px;
+        }
+
+        .note-input {
+            width: 100%;
+            background: rgba(44, 53, 40, 0.6);
+            border: 1px solid rgba(163, 177, 138, 0.4);
+            border-radius: 10px;
+            padding: 10px;
+            color: #fff;
+            font-size: 13px;
+            margin-top: 5px;
+            outline: none;
+        }
+
+        .modal-eta-preview {
+            margin-top: 12px;
+            padding: 9px 12px;
+            background: rgba(20, 27, 18, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            border-radius: 10px;
+            color: #e0f2fe;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .modal-eta-preview b { color: #fde047; font-size: 15px; }
+
+        .action-row { display: flex; gap: 8px; margin-top: 10px; }
+        .action-row button { flex: 1; padding: 12px; border-radius: 10px; font-size: 15px; border: none; cursor: pointer; font-weight: bold; }
+        .btn-cancel { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); }
+        .btn-save { background: #2e7d32; color: #ffffff; font-size: 14px; }
+
+        .orders-section { margin-top: 14px; }
+        .orders-section h2 { font-size: 18px; border-bottom: 2px solid rgba(163, 177, 138, 0.4); padding-bottom: 8px; color: #d4af37; display: flex; justify-content: space-between; align-items: center; }
+        
+        .order-card { 
+            border-radius: 10px; 
+            padding: 11px 13px; 
+            margin-bottom: 12px; 
+            box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+            position: relative;
+        }
+        .order-card.age-white { background: #1e293b; border: 2px solid #64748b; color: #f8fafc; }
+        .order-card.age-yellow { background: #78350f; border: 2px solid #fbbf24; color: #fffbeb; }
+        .order-card.age-red { background: #7f1d1d; border: 2px solid #f87171; color: #fef2f2; animation: pulse-card 1s infinite; }
+        
+        .order-card.is-sos { 
+            background: #450a0a !important; 
+            border: 3px solid #ef4444 !important; 
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.8) !important;
+            animation: pulse-sos 0.8s infinite alternate;
+        }
+        @keyframes pulse-sos {
+            0% { border-color: #ef4444; box-shadow: 0 0 15px rgba(239,68,68,0.6); }
+            100% { border-color: #f87171; box-shadow: 0 0 30px rgba(248,113,113,1); }
+        }
+
+        .order-card.is-room { 
+            background: #082f49 !important; 
+            border: 2px solid #38bdf8 !important; 
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5) !important;
+        }
+
+        @keyframes pulse-card {
+            0% { opacity: 0.85; }
+            50% { opacity: 1; }
+            100% { opacity: 0.85; }
+        }
+
+        .diet-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 4px 0 8px 0;
+        }
+        .diet-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+        .diet-badge-gf {
+            background: #b45309;
+            color: #fffbeb;
+            border: 1.5px solid #fbbf24;
+        }
+        .diet-badge-vega {
+            background: #14532d;
+            color: #dcfce7;
+            border: 1.5px solid #4ade80;
+        }
+        .diet-badge-dairy {
+            background: #1e3a8a;
+            color: #dbeafe;
+            border: 1.5px solid #60a5fa;
+        }
+        .diet-badge-fish {
+            background: #0c4a6e;
+            color: #e0f2fe;
+            border: 1.5px solid #38bdf8;
+        }
+
+        .paper-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.16);
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+        .paper-logo { font-size: 13px; color: #d4af37; }
+        .paper-name { font-size: 10px; letter-spacing: 2px; color: #e2e8f0; font-weight: bold; text-transform: uppercase; }
+
+        .order-info-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; flex-wrap: wrap; }
+        .order-id { font-weight: bold; color: #facc15; font-family: monospace; font-size: 15px; }
+        .time-badges-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .order-time-badge { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.22); color: #fff; padding: 2px 7px; border-radius: 5px; font-family: monospace; font-size: 12px; font-weight: 700; }
+        .order-target-badge { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(250, 204, 21, 0.55); color: #fde047; padding: 2px 7px; border-radius: 5px; font-family: monospace; font-size: 12px; font-weight: 800; }
+        .order-eta-badge { background: rgba(2, 132, 199, 0.35); border: 1px solid #38bdf8; color: #e0f2fe; padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 800; }
+        .order-eta-badge.eta-last-min { background: rgba(245, 158, 11, 0.35); border-color: #fbbf24; color: #fef08a; }
+        .order-eta-badge.eta-late { background: rgba(220, 38, 38, 0.55); border-color: #fca5a5; color: #ffffff; font-weight: 900; }
+        
+        .order-body h3 { margin: 2px 0 6px 0; font-size: 20px; color: #ffffff; font-weight: 900; letter-spacing: -0.4px; }
+        
+        .kitchen-highlight-box {
+            padding: 6px 9px;
+            margin: 4px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .kitchen-item-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #fde047;
+            margin-bottom: 2px;
+        }
+
+        .paper-footer {
+            margin-top: 7px;
+            padding-top: 4px;
+            border-top: 1px solid rgba(255,255,255,0.14);
+            text-align: center;
+            font-size: 8px;
+            color: #cbd5e1;
+            opacity: 0.75;
+        }
+        
+        .order-footer-action { display: flex; gap: 8px; margin-top: 9px; }
+        .btn-done { background: #16a34a; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; flex: 2; }
+        .btn-edit { background: rgba(59, 130, 246, 0.4); border: 1px solid #3b82f6; color: #93c5fd; padding: 10px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; flex: 1; }
+        
+        .stats-btn, .allergen-btn { 
+            background: rgba(44, 53, 40, 0.6);
+            border: 1px solid rgba(163, 177, 138, 0.4); 
+            width: 100%; 
+            padding: 14px; 
+            border-radius: 14px; 
+            color: #d4af37; 
+            font-size: 15px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 14px; 
+        }
+        .stats-box, .allergen-box { 
+            background: #182016;
+            border: 1px solid rgba(163, 177, 138, 0.4); 
+            border-radius: 14px; 
+            padding: 15px; 
+            margin-top: 10px; 
+            display: none; 
+        }
+        .allergen-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .allergen-table th, .allergen-table td {
+            border: 1px solid rgba(163, 177, 138, 0.28);
+            padding: 7px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .allergen-table th {
+            background: rgba(44, 53, 40, 0.85);
+            color: #fde047;
+            font-size: 11px;
+        }
+        .stats-box ul { padding-left: 20px; margin: 5px 0; color: #ccc; font-size: 14px; }
+        .poached-summary-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(44, 53, 40, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .chart-section {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(20, 27, 18, 0.85);
+            border: 1px solid rgba(163, 177, 138, 0.35);
+        }
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 130px;
+            padding-top: 18px;
+            padding-bottom: 6px;
+            overflow-x: auto;
+        }
+        .chart-col {
+            flex: 1 0 44px;
+            min-width: 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .chart-val {
+            font-size: 11px;
+            font-weight: 800;
+            color: #fde047;
+            margin-bottom: 4px;
+        }
+        .chart-bar {
+            width: 100%;
+            max-width: 32px;
+            border-radius: 6px 6px 2px 2px;
+            background: linear-gradient(180deg, #d4af37 0%, #2e7d32 100%);
+            min-height: 6px;
+            transition: height 0.2s ease;
+        }
+        .chart-lbl {
+            margin-top: 6px;
+            font-size: 10px;
+            color: #cbd5e1;
+            text-align: center;
+            line-height: 1.15;
+            word-break: break-word;
+        }
+        .history-section {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(163, 177, 138, 0.3);
+        }
+        .save-day-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: 1px solid #4ade80;
+            background: rgba(21, 128, 61, 0.3);
+            color: #dcfce7;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .history-day-card {
+            background: rgba(44, 53, 40, 0.65);
+            border: 1px solid rgba(163, 177, 138, 0.35);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+        .history-day-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            color: #fde047;
+        }
+        .history-day-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .history-day-actions button {
+            flex: 1;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(163, 177, 138, 0.4);
+            background: rgba(20, 27, 18, 0.8);
+            color: #f3f4f1;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .utility-row { display: flex; gap: 10px; margin-top: 10px; }
+        .utility-row button { flex: 1; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; border: 1px solid rgba(163, 177, 138, 0.4); background: rgba(44,53,40,0.4); color: #d4af37; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="brand-header">
+        <svg class="brand-logo-svg" viewBox="0 0 100 142" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vinifera embléma">
+            <path d="M50 8C45 15 44 21 50 26C56 21 55 15 50 8Z" fill="#d4af37"/>
+            <path d="M40 20C35 17 31 19 32 24C37 25 40 23 40 20Z" fill="#d4af37"/>
+            <path d="M60 20C65 17 69 19 68 24C63 25 60 23 60 20Z" fill="#d4af37"/>
+            <path d="M50 26V128" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 42C36 33 17 34 17 44C17 53 34 52 46 45" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 42C64 33 83 34 83 44C83 53 66 52 54 45" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 57H78C76 74 65 86 50 86C35 86 24 74 22 57Z" stroke="#d4af37" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="50" cy="77" r="27" stroke="#d4af37" stroke-width="5"/>
+            <circle cx="50" cy="100" r="34" stroke="#d4af37" stroke-width="5"/>
+            <path d="M32 132C40 128 46 127 50 127C54 127 60 128 68 132" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">Hotel</div>
+        <div class="brand-name">Vinifera</div>
+        <div class="brand-sub">Wine & Spa</div>
+    </div>
+
+    <div class="date-status-bar">
+        <div>📅 Ma: <span id="current-date-display" class="date-today-main"></span></div>
+        <div id="breakfast-window-pill" class="breakfast-window-pill">🍳 Reggeli: 07:30–10:30</div>
+    </div>
+
+    <div class="buffet-section-title" style="color: #a3b18a; font-size:12px; margin-bottom:8px; text-transform:uppercase; font-weight:bold; letter-spacing:1.5px;">🍳 Egyedi vendég rendelések (À la carte)</div>
+    <div class="grid-menu">
+        <div class="btn-item" data-dish="Omlett"><span class="icon">🫔</span> Omlett</div>
+        <div class="btn-item" data-dish="Rántotta"><span class="icon">🥘</span> Rántotta</div>
+        <div class="btn-item" data-dish="Tükörtojás"><span class="icon">🍳</span> Tükörtojás</div>
+        <div class="btn-item" data-dish="Főtt tojás"><span class="icon">🥚</span> Főtt tojás</div>
+        <div class="btn-item" data-dish="Ham & Eggs"><span class="icon">🍳🥩</span> Ham & Eggs</div>
+        <div class="btn-item" data-dish="Bacon & Eggs"><span class="icon">🍳🥓</span> Bacon & Eggs</div>
+        <div class="btn-item" data-dish="Benedict"><span class="icon">🥯</span> Benedict</div>
+        <div class="btn-item" data-dish="Bugyantott tojás"><span class="icon">🪺</span> Bugyantott tojás</div>
+        <div class="btn-item" data-dish="Szobaszerviz"><span class="icon">🛎️</span> Szobaszerviz</div>
+        <div class="btn-item" data-dish="Egyedi tojás étel"><span class="icon">🍳🟡⚪️</span> Egyedi tojás étel</div>
+    </div>
+
+    <div class="under-buttons-crest" aria-hidden="true">
+        <svg class="under-buttons-crest-svg" viewBox="0 0 100 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 8C45 15 44 21 50 26C56 21 55 15 50 8Z" fill="#d4af37"/>
+            <path d="M40 20C35 17 31 19 32 24C37 25 40 23 40 20Z" fill="#d4af37"/>
+            <path d="M60 20C65 17 69 19 68 24C63 25 60 23 60 20Z" fill="#d4af37"/>
+            <path d="M50 26V128" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 42C36 33 17 34 17 44C17 53 34 52 46 45" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 42C64 33 83 34 83 44C83 53 66 52 54 45" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 57H78C76 74 65 86 50 86C35 86 24 74 22 57Z" stroke="#d4af37" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="50" cy="77" r="27" stroke="#d4af37" stroke-width="5"/>
+            <circle cx="50" cy="100" r="34" stroke="#d4af37" stroke-width="5"/>
+            <path d="M32 132C40 128 46 127 50 127C54 127 60 128 68 132" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="under-buttons-crest-label">Vinifera</div>
+    </div>
+    
+    <div class="orders-section">
+        <h2>Aktív À la carte Rendelések (<span id="order-count">0</span>)</h2>
+        <div id="live-batch-bar" class="live-batch-bar"></div>
+        <div id="orders-container"><p style="color: #8f9e77; font-style: italic;">Nincs aktív rendelés a konyhán.</p></div>
+    </div>
+    
+    <button type="button" class="stats-btn" style="margin-top: 20px;" onclick="toggleStats()">📊 Napi összesítő, Diagram & Előzmények</button>
+    <div id="stats-box" class="stats-box">
+        <h3 style="margin-top:0; color:#d4af37; font-size:16px; border-bottom:1px solid rgba(163,177,138,0.3); padding-bottom:5px;">Mai eladások és darabszámok (<span id="stats-date-label"></span>):</h3>
+        <ul id="stats-list"><li>Még nincs adat ma.</li></ul>
+        <div id="poached-summary" class="poached-summary-box" style="display:none;"></div>
+
+        <button type="button" class="save-day-btn" onclick="saveCurrentDayToHistory()">💾 Mai nap mentése az előzményekbe</button>
+
+        <div class="chart-section">
+            <div style="color:#d4af37; font-weight:bold; font-size:14px; margin-bottom:4px;">📈 Napi rendelésszám diagram</div>
+            <div style="font-size:11px; color:#a3b18a; margin-bottom:6px;">Hány rendelés jött be az egyes napokon (reggeli sáv: 07:30–10:30)</div>
+            <div id="orders-chart-container" class="chart-bars"></div>
+        </div>
+
+        <div class="history-section">
+            <div style="color:#d4af37; font-weight:bold; font-size:14px; margin-bottom:6px;">🗂️ Mentett napok visszanézése</div>
+            <div id="saved-days-list"><p style="color:#8f9e77; font-size:12px; font-style:italic;">Még nincs elmentett nap.</p></div>
+        </div>
+
+        <div class="utility-row">
+            <button type="button" onclick="undoLastOrder()">↩️ Visszavonás</button>
+            <button type="button" onclick="clearAllData()" style="color:#ff6b6b; border-color:rgba(255,107,107,0.4);">🗑️ Mai törlés</button>
+        </div>
+    </div>
+
+    <button type="button" class="allergen-btn" onclick="toggleAllergenBox()">📋 Allergénpuska (Látványban készülő tételek)</button>
+    <div id="allergen-box" class="allergen-box">
+        <div style="color:#d4af37; font-weight:bold; font-size:15px; margin-bottom:6px;">🧾 Látványkonyhai tételek allergénjei</div>
+        <table class="allergen-table">
+            <thead>
+                <tr>
+                    <th>Látvány tétel</th>
+                    <th>Allergén / Érzékenység</th>
+                    <th>Összetétel / Megjegyzés</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Hollandi mártás</b></td>
+                    <td><b>Tojás</b> (tisztított vajjal készül)</td>
+                    <td>Tisztított vaj, tojás, citromlé, zöldségalaplé</td>
+                </tr>
+                <tr>
+                    <td><b>English muffin</b></td>
+                    <td><b>Glutén</b>, kukorica (szórás)</td>
+                    <td>Búzaalapú pékáru, külső szórása kukoricadarás</td>
+                </tr>
+                <tr>
+                    <td><b>Benedict dekor</b></td>
+                    <td>Olajos magvak (<b>napraforgómag</b>) / egyéni érzékenység</td>
+                    <td>Aprítva: csíra, <b>napraforgómag</b>, aszalt áfonya, petrezselyem, kapor</td>
+                </tr>
+                <tr>
+                    <td><b>Gombás Benedict dekor</b></td>
+                    <td>Olajos magvak (<b>tökmag</b>) / egyéni</td>
+                    <td>Aprítva: <b>tökmag</b>, kakukkfű</td>
+                </tr>
+                <tr>
+                    <td><b>Sütőzsiradék</b></td>
+                    <td>Vaj esetén: <b>Tej (laktóz)</b></td>
+                    <td>Alap: étolaj • Igény esetén: vaj vagy olívaolaj</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="brand-footer" aria-hidden="true">
+        <svg class="footer-crest-svg" viewBox="0 0 100 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 8C45 15 44 21 50 26C56 21 55 15 50 8Z" fill="#d4af37"/>
+            <path d="M40 20C35 17 31 19 32 24C37 25 40 23 40 20Z" fill="#d4af37"/>
+            <path d="M60 20C65 17 69 19 68 24C63 25 60 23 60 20Z" fill="#d4af37"/>
+            <path d="M50 26V128" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 42C36 33 17 34 17 44C17 53 34 52 46 45" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 42C64 33 83 34 83 44C83 53 66 52 54 45" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 57H78C76 74 65 86 50 86C35 86 24 74 22 57Z" stroke="#d4af37" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="50" cy="77" r="27" stroke="#d4af37" stroke-width="5"/>
+            <circle cx="50" cy="100" r="34" stroke="#d4af37" stroke-width="5"/>
+            <path d="M32 132C40 128 46 127 50 127C54 127 60 128 68 132" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="footer-hotel-line">Hotel</div>
+        <div class="footer-main-line">Vinifera</div>
+        <div class="footer-sub-line">Wine & Spa</div>
+        <div class="footer-stars-line">★★★★★ Superior</div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="itemModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modal-title">Étel</h2>
+        
+        <div class="modal-menu-grid">
+            <div class="modal-item-btn" data-item="Omlett"><span>🫔</span>Omlett</div>
+            <div class="modal-item-btn" data-item="Rántotta"><span>🥘</span>Rántotta</div>
+            <div class="modal-item-btn" data-item="Tükörtojás"><span>🍳</span>Tükörtojás</div>
+            <div class="modal-item-btn" data-item="Főtt tojás"><span>🥚</span>Főtt tojás</div>
+            <div class="modal-item-btn" data-item="Ham & Eggs"><span>🍳🥩</span>Ham & E.</div>
+            <div class="modal-item-btn" data-item="Bacon & Eggs"><span>🍳🥓</span>Bacon & E.</div>
+            <div class="modal-item-btn" data-item="Benedict"><span>🥯</span>Benedict</div>
+            <div class="modal-item-btn" data-item="Bugyantott tojás"><span>🪺</span>Bugyantott</div>
+            <div class="modal-item-btn" data-item="Szobaszerviz"><span>🛎️</span>Szobaszerviz</div>
+            <div class="modal-item-btn" data-item="Egyedi tojás étel" style="grid-column: span 2;"><span>🍳🟡⚪️</span>Egyedi tojás étel</div>
+        </div>
+
+        <div class="section-title">🚨 Rendelési Típus / Prioritás</div>
+        <div class="options-grid" style="margin-bottom: 12px;">
+            <div id="modal-sos-btn" class="opt-btn sos-toggle" onclick="toggleModalSos()">🚨 S.O.S. (Azonnali / Elvitték)</div>
+            <div id="modal-room-btn" class="opt-btn room-toggle" onclick="toggleModalRoom()">🛎️ Szobaszerviz</div>
+        </div>
+
+        <div id="multi-order-section" style="display:none;">
+            <div class="section-title">🛒 Ezen a cetlin lévő tételek:</div>
+            <div id="multi-items-list" class="multi-items-box"></div>
+        </div>
+
+        <div id="empty-dish-hint" class="empty-dish-hint" style="display:none;">
+            🛎️ Szobaszerviz aktív — válassz fentről egy ételt!
+        </div>
+
+        <div id="single-item-config-area">
+            <div id="egg-count-section">
+                <div class="section-title" id="egg-count-title">Darabszám</div>
+                <div class="options-grid numbers" id="egg-count-grid"></div>
+            </div>
+
+            <div id="multi-custom-container"></div>
+        </div>
+
+        <div id="quick-tags-container">
+            <div class="section-title">✍️ Szabad kézi megjegyzés / Extra kérés</div>
+            <input type="text" id="order-note" class="note-input" placeholder="pl. vega, laktózmentes, 2 db sunny side up...">
+            <div id="benedict-spinach-quick" class="ben-spinach-quick-btn" style="display:none;" onclick="appendBenedictSpinachNote()">🥬 Spenót hozzáadása</div>
+        </div>
+
+        <div id="modal-eta-preview" class="modal-eta-preview" style="display:none;"></div>
+        
+        <div class="action-row">
+            <button type="button" class="btn-cancel" onclick="closeModal()">Mégsem</button>
+            <button type="button" class="btn-save" id="modal-save-btn" onclick="saveOrderToKitchen()">Rendelés beküldése a konyhára ✓</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY = "vinifera_reggeli_pult_v1";
+    const NEW_POACHED_WINDOW_MS = 60000;
+    const TOTAL_PANS = 2;
+    const ROSLAP_ASSIST_THRESHOLD_EGGS = 6;
+    const GROUPABLE_ITEMS = ["Omlett", "Rántotta", "Egyedi tojás étel"];
+    const PARTIAL_TOPPING_ITEMS = ["Ham & Eggs", "Bacon & Eggs", "Tükörtojás"];
+    const EXTRA_REQUEST_VEG = ["Spenót", "Petrezselyem"];
+    let currentItem = "", selectedEggCount = 1;
+    let activeOrders = [], completedOrdersLog = [], savedDaysHistory = [], orderCounter = 1;
+    let editingOrderId = null;
+    let currentCartItems = [];
+    let swapTargetIndex = null;
+    let swapKeepToppings = true;
+    let personData = {};
+    let sameGroupIndices = [];
+    let isSosOrder = false;
+    let isRoomServiceOrder = false;
+    let wakeLockSentinel = null;
+    let manualAckBeforeMs = 0;
+
+    function getTodayKey(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function formatHungarianFullDate(dateObj = new Date()) {
+        const months = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
+        const days = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+        return `${dateObj.getFullYear()}. ${months[dateObj.getMonth()]} ${dateObj.getDate()}. (${days[dateObj.getDay()]})`;
+    }
+
+    function updateDateBar() {
+        const now = new Date();
+        const dateEl = document.getElementById('current-date-display');
+        const pillEl = document.getElementById('breakfast-window-pill');
+        if (dateEl) dateEl.innerText = formatHungarianFullDate(now);
+        if (pillEl) {
+            const minsNow = now.getHours() * 60 + now.getMinutes();
+            const startMins = 7 * 60 + 30;
+            const endMins = 10 * 60 + 30;
+            const inWindow = minsNow >= startMins && minsNow <= endMins;
+            pillEl.innerText = inWindow
+                ? "🍳 Reggeli aktív (07:30–10:30)"
+                : "🍳 Reggeli alap sáv: 07:30–10:30";
+        }
+    }
+    
+    const vegTop = [
+        {name: "Hagyma", icon: "🧅", css: "veg-hagyma"},
+        {name: "Gomba", icon: "🍄", css: "veg-gomba"},
+        {name: "Paprika", icon: "🫑", css: "veg-paprika"},
+        {name: "Paradicsom", icon: "🍅", css: "veg-paradicsom"},
+        {name: "Petrezselyem", icon: "🌿", css: "veg-petrezselyem"},
+        {name: "Spenót", icon: "🥬", css: "veg-spenot"}
+    ];
+
+    const meatTop = [
+        {name: "Bacon", icon: "🥓", css: "meat-bacon"},
+        {name: "Sonka", icon: "🍖", css: "meat-sonka"},
+        {name: "Kolbász", icon: "🫘", css: "meat-kolbasz"},
+        {name: "Sajt", icon: "🧀", css: "meat-sajt"}
+    ];
+
+    const buffetExtras = [
+        {name: "Ananász", icon: "🍍"},
+        {name: "Olívabogyó", icon: "🫒"},
+        {name: "Garnéla", icon: "🦐"},
+        {name: "Kapribogyó", icon: "🟢"},
+        {name: "Füstölt sajt", icon: "🧀"},
+        {name: "Mini mozzarella", icon: "⚪"},
+        {name: "Napraforgómag", icon: "🌻"}
+    ];
+
+    const benTop = [
+        {name: "Lazacos", icon: "🐟", css: "ben-lazacos"},
+        {name: "Baconös", icon: "🥓", css: "ben-baconos"},
+        {name: "Gombás", icon: "🍄", css: "ben-forester"}
+    ];
+
+    function getStandardVegNames() {
+        return vegTop.filter(t => !EXTRA_REQUEST_VEG.includes(t.name)).map(t => t.name);
+    }
+
+    function getStandardAllToppingsNames() {
+        return getStandardVegNames().concat(meatTop.map(t => t.name));
+    }
+
+    function isPartialToppingDish(itemName) {
+        return PARTIAL_TOPPING_ITEMS.includes(itemName);
+    }
+
+    function isGroupableDish(itemName) {
+        return GROUPABLE_ITEMS.includes(itemName);
+    }
+
+    function createToppingSlotObject(initialToppings) {
+        const cleanTops = Array.isArray(initialToppings) && initialToppings.length > 0
+            ? initialToppings.filter(t => t && t !== "Feltét nélkül")
+            : [];
+        return {
+            toppings: cleanTops.length > 0 ? cleanTops : ["Sajt"],
+            customBuffetOpen: false,
+            customExtras: [],
+            customBuffetText: ""
+        };
+    }
+
+    function formatClockHM(ms) {
+        const d = new Date(ms);
+        const hh = d.getHours().toString().padStart(2, '0');
+        const mm = d.getMinutes().toString().padStart(2, '0');
+        return `${hh}:${mm}`;
+    }
+
+    function isRoslapAssistMeatDish(name) {
+        return name === "Bacon & Eggs" || name === "Ham & Eggs";
+    }
+
+    function getCartItemSinglePrepSeconds(itemName, pInfo) {
+        const info = pInfo || {};
+        if (itemName === "Főtt tojás") {
+            const mins = parseInt(info.doneness || "6 perc", 10) || 6;
+            return mins * 60 + 45;
+        }
+        if (itemName === "Benedict") {
+            const poached = parseInt(info.poachedCount || "1 db", 10) || 1;
+            return 250 + Math.max(0, poached - 1) * 12;
+        }
+        if (itemName === "Bugyantott tojás") return 230;
+        if (itemName === "Tükörtojás") return 155;
+        if (itemName === "Omlett") return 185;
+        if (isRoslapAssistMeatDish(itemName)) return 175;
+        return 160;
+    }
+
+    function computeBatchDurationFromUnits(unitsSecArray, capacity) {
+        if (!Array.isArray(unitsSecArray) || unitsSecArray.length === 0) return 0;
+        const cap = Math.max(1, capacity || 1);
+        const sorted = [...unitsSecArray].sort((a, b) => b - a);
+        const waves = Math.ceil(sorted.length / cap);
+        let total = 0;
+
+        for (let w = 0; w < waves; w++) {
+            const chunk = sorted.slice(w * cap, (w + 1) * cap);
+            const waveCookSec = chunk[0] || 160;
+            const waveTurnoverSec = w > 0 ? 35 : 0;
+            total += waveCookSec + waveTurnoverSec;
+        }
+        return total;
+    }
+
+    function getOrderStationLoads(order) {
+        const items = Array.isArray(order && order.cartItems) ? order.cartItems : [];
+        if (items.length === 0) return { panSec: 160, roslapSec: 0, waterSec: 0, ownSec: 195, totalDishes: 1 };
+
+        const panUnits = [];
+        const roslapUnits = [];
+        const waterUnits = [];
+        let totalDishes = 0;
+
+        items.forEach(ci => {
+            const name = ci.name || "";
+            const count = Math.max(1, ci.count || 1);
+            const pMap = ci.personData || {};
+            totalDishes += count;
+
+            if (name === "Benedict" || name === "Bugyantott tojás" || name === "Főtt tojás") {
+                for (let p = 1; p <= count; p++) {
+                    waterUnits.push(getCartItemSinglePrepSeconds(name, pMap[p]));
+                }
+                return;
+            }
+
+            if (name === "Tükörtojás") {
+                for (let p = 1; p <= count; p++) {
+                    roslapUnits.push(getCartItemSinglePrepSeconds(name, pMap[p]));
+                }
+                return;
+            }
+
+            if (isRoslapAssistMeatDish(name)) {
+                const baseSec = getCartItemSinglePrepSeconds(name, pMap[1]);
+                panUnits.push(baseSec);
+                if (count > ROSLAP_ASSIST_THRESHOLD_EGGS) {
+                    const overflowEggs = count - ROSLAP_ASSIST_THRESHOLD_EGGS;
+                    for (let k = 0; k < overflowEggs; k++) {
+                        roslapUnits.push(Math.round(baseSec * 0.72));
+                    }
+                }
+                return;
+            }
+
+            for (let p = 1; p <= count; p++) {
+                panUnits.push(getCartItemSinglePrepSeconds(name, pMap[p]));
+            }
+        });
+
+        const panSec = computeBatchDurationFromUnits(panUnits, TOTAL_PANS);
+        const roslapSec = computeBatchDurationFromUnits(roslapUnits, 4);
+        const waterSec = computeBatchDurationFromUnits(waterUnits, 2);
+
+        const activeStations = [panSec, roslapSec, waterSec].filter(s => s > 0).length;
+        const dishStep = totalDishes <= 2 ? 12 : 20;
+        const soloBuffer = 35 + Math.max(0, totalDishes - 1) * dishStep;
+        const stationSwitch = activeStations > 1 ? (activeStations - 1) * 25 : 0;
+        const ownSec = Math.max(panSec, roslapSec, waterSec) + stationSwitch + soloBuffer;
+        return { panSec, roslapSec, waterSec, ownSec, totalDishes };
+    }
+
+    function computeSortedActiveOrders() {
+        return [...activeOrders].sort((a, b) => {
+            if (a.isSos && !b.isSos) return -1;
+            if (!a.isSos && b.isSos) return 1;
+            if (a.isRoomService && !b.isRoomService) return -1;
+            if (!a.isRoomService && b.isRoomService) return 1;
+            return a.timestamp - b.timestamp;
+        });
+    }
+
+    function calculateTargetTimestampForOrder(cartItems, sosFlag, roomFlag, baseTs, excludeOrderId = null) {
+        const otherOrders = computeSortedActiveOrders().filter(o => o.id !== excludeOrderId);
+        let aheadPanSec = 0;
+        let aheadRoslapSec = 0;
+        let aheadWaterSec = 0;
+        let aheadSwitchSec = 0;
+
+        otherOrders.forEach((o, idx) => {
+            if (!sosFlag || o.isSos) {
+                const l = getOrderStationLoads(o);
+                const loadWeight = idx < 2 ? 0.25 : 0.55;
+                if (l.panSec > 0) aheadPanSec += Math.round(l.panSec * loadWeight);
+                if (l.roslapSec > 0) aheadRoslapSec += Math.round(l.roslapSec * (idx < 2 ? 0.2 : 0.45));
+                if (l.waterSec > 0) aheadWaterSec += Math.round(l.waterSec * (idx < 2 ? 0.2 : 0.4));
+
+                const switchWeight = idx < 2 ? 15 : 35;
+                aheadSwitchSec += switchWeight + Math.max(0, l.totalDishes - 1) * (idx < 2 ? 8 : 15);
+            }
+        });
+
+        const draftLoads = getOrderStationLoads({
+            cartItems,
+            isSos: sosFlag,
+            isRoomService: roomFlag
+        });
+
+        let totalSec;
+        if (sosFlag) {
+            totalSec = Math.max(150, draftLoads.ownSec);
+        } else {
+            const panFinishSec = draftLoads.panSec > 0 ? aheadPanSec + draftLoads.panSec : 0;
+            const roslapFinishSec = draftLoads.roslapSec > 0 ? aheadRoslapSec + draftLoads.roslapSec : 0;
+            const waterFinishSec = draftLoads.waterSec > 0 ? aheadWaterSec + draftLoads.waterSec : 0;
+            const activeStations = [panFinishSec, roslapFinishSec, waterFinishSec].filter(s => s > 0).length;
+            const stationSwitch = activeStations > 1 ? (activeStations - 1) * 25 : 0;
+            const dishStep = draftLoads.totalDishes <= 2 ? 12 : 20;
+            const soloBuffer = 35 + Math.max(0, draftLoads.totalDishes - 1) * dishStep;
+            totalSec = Math.max(170, Math.max(panFinishSec, roslapFinishSec, waterFinishSec) + stationSwitch + soloBuffer + aheadSwitchSec);
+        }
+
+        return baseTs + totalSec * 1000;
+    }
+
+    function computeOrderEtaMap(nowMs) {
+        const sorted = computeSortedActiveOrders();
+        const etaMap = {};
+
+        sorted.forEach((o, index) => {
+            if (typeof o.targetTimestamp !== "number") {
+                o.targetTimestamp = calculateTargetTimestampForOrder(
+                    o.cartItems || [],
+                    !!o.isSos,
+                    !!o.isRoomService,
+                    o.timestamp,
+                    o.id
+                );
+            }
+
+            const remainingSec = Math.round((o.targetTimestamp - nowMs) / 1000);
+            const isLate = remainingSec < 0;
+            const isLastMinute = !isLate && remainingSec <= 60;
+
+            etaMap[o.id] = {
+                targetStr: formatClockHM(o.targetTimestamp),
+                remainingSec,
+                isLate,
+                isLastMinute,
+                ordersAhead: index
+            };
+        });
+
+        return etaMap;
+    }
+
+    function updateModalEtaPreview() {
+        const previewEl = document.getElementById('modal-eta-preview');
+        if (!previewEl) return;
+
+        let tempItems = JSON.parse(JSON.stringify(currentCartItems));
+        if (currentItem && swapTargetIndex === null) {
+            const draftObj = buildCartItemObject(currentItem, selectedEggCount, personData, sameGroupIndices);
+            const existingIdx = tempItems.findIndex(i => i.name === currentItem);
+            if (existingIdx !== -1) tempItems[existingIdx] = draftObj;
+            else tempItems.push(draftObj);
+        }
+
+        if (tempItems.length === 0) {
+            previewEl.style.display = 'none';
+            return;
+        }
+
+        const nowMs = Date.now();
+        const targetTs = calculateTargetTimestampForOrder(
+            tempItems,
+            isSosOrder,
+            isRoomServiceOrder,
+            nowMs,
+            editingOrderId
+        );
+        const totalSec = Math.max(60, Math.round((targetTs - nowMs) / 1000));
+        const totalMins = Math.max(1, Math.ceil(totalSec / 60));
+        const targetClock = formatClockHM(targetTs);
+
+        const otherOrders = computeSortedActiveOrders().filter(o => o.id !== editingOrderId);
+        const aheadCount = isSosOrder
+            ? otherOrders.filter(o => o.isSos).length
+            : otherOrders.length;
+
+        const hasRoslapAssist = tempItems.some(ci => isRoslapAssistMeatDish(ci.name) && (ci.count || 1) > ROSLAP_ASSIST_THRESHOLD_EGGS);
+        const hasFriedEgg = tempItems.some(ci => ci.name === "Tükörtojás");
+        const stationHint = hasFriedEgg
+            ? "röstlap"
+            : (hasRoslapAssist ? `${TOTAL_PANS} serpenyő + röstlap` : `${TOTAL_PANS} serpenyő`);
+
+        previewEl.style.display = 'block';
+        const aheadNote = aheadCount > 0 ? ` (${aheadCount} aktív cetli előtt)` : ` (nincs előtte sor)`;
+        previewEl.innerHTML = `🎯 Várható célidő: <b>${targetClock}</b> (~${totalMins} perc • ${stationHint})${aheadNote}`;
+    }
+
+    function clonePersonConfig(src, fallbackItemName) {
+        const base = src || createDefaultPersonData(fallbackItemName || currentItem);
+        const clonedSlots = Array.isArray(base.toppingSlots)
+            ? base.toppingSlots.map(s => ({
+                toppings: Array.isArray(s.toppings) ? [...s.toppings] : ["Sajt"],
+                customBuffetOpen: !!s.customBuffetOpen,
+                customExtras: Array.isArray(s.customExtras) ? [...s.customExtras] : [],
+                customBuffetText: s.customBuffetText || ""
+            }))
+            : [];
+
+        return {
+            doneness: base.doneness,
+            salt: base.salt,
+            fatType: base.fatType || "Étolaj",
+            whole: base.whole || 0,
+            white: base.white || 0,
+            yellow: base.yellow || 0,
+            toppings: Array.isArray(base.toppings) ? [...base.toppings] : ["Feltét nélkül"],
+            customBuffetOpen: !!base.customBuffetOpen,
+            customExtras: Array.isArray(base.customExtras) ? [...base.customExtras] : [],
+            customBuffetText: base.customBuffetText || "",
+            toppedCount: typeof base.toppedCount === "number" ? base.toppedCount : 0,
+            toppingSlots: clonedSlots,
+            benedictToppings: Array.isArray(base.benedictToppings) ? [...base.benedictToppings] : [],
+            benedictSauce: base.benedictSauce || "Hollandi mártással",
+            poachedCount: base.poachedCount || "1 db",
+            breadType: base.breadType || "English muffin"
+        };
+    }
+
+    function syncSameGroupFrom(sourceIndex) {
+        if (!isGroupableDish(currentItem)) return;
+        if (!sameGroupIndices.includes(sourceIndex)) return;
+        const activeGroup = sameGroupIndices.filter(idx => idx >= 1 && idx <= selectedEggCount);
+        if (activeGroup.length < 2) return;
+        const template = clonePersonConfig(personData[sourceIndex], currentItem);
+        activeGroup.forEach(targetIdx => {
+            if (targetIdx !== sourceIndex) {
+                personData[targetIdx] = clonePersonConfig(template, currentItem);
+            }
+        });
+    }
+
+    function toggleSameGroupItem(p) {
+        if (!isGroupableDish(currentItem) || selectedEggCount < 2) return;
+        const exists = sameGroupIndices.includes(p);
+        if (exists) {
+            sameGroupIndices = sameGroupIndices.filter(idx => idx !== p);
+            if (sameGroupIndices.length < 2) sameGroupIndices = [];
+        } else {
+            sameGroupIndices.push(p);
+            sameGroupIndices.sort((a, b) => a - b);
+            if (sameGroupIndices.length >= 2) {
+                const anchorIdx = sameGroupIndices.find(idx => idx !== p) || sameGroupIndices[0];
+                personData[p] = clonePersonConfig(personData[anchorIdx], currentItem);
+            }
+        }
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                activeOrders,
+                completedOrdersLog,
+                savedDaysHistory,
+                orderCounter,
+                manualAckBeforeMs
+            }));
+        } catch (e) {}
+    }
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            if (Array.isArray(data.activeOrders)) activeOrders = data.activeOrders;
+            if (Array.isArray(data.completedOrdersLog)) completedOrdersLog = data.completedOrdersLog;
+            if (Array.isArray(data.savedDaysHistory)) savedDaysHistory = data.savedDaysHistory;
+            if (typeof data.orderCounter === "number" && data.orderCounter >= 1) orderCounter = data.orderCounter;
+            if (typeof data.manualAckBeforeMs === "number" && data.manualAckBeforeMs >= 0) {
+                manualAckBeforeMs = data.manualAckBeforeMs;
+            }
+        } catch (e) {}
+    }
+
+    async function requestWakeLock() {
+        try {
+            if ("wakeLock" in navigator && !wakeLockSentinel) {
+                wakeLockSentinel = await navigator.wakeLock.request("screen");
+                wakeLockSentinel.addEventListener("release", () => {
+                    wakeLockSentinel = null;
+                });
+            }
+        } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+            requestWakeLock();
+            updateDateBar();
+            renderOrders();
+        }
+    });
+
+    function normalizeBenedictLabel(label) {
+        if (!label) return "";
+        return label.replace(/Forester\s*\(Gombás\)/gi, "Gombás").replace(/Forester/gi, "Gombás");
+    }
+
+    function getOrderDietBadges(order) {
+        const badges = [];
+        const noteLower = (order.customNote || "").toLowerCase();
+        const items = Array.isArray(order.cartItems) ? order.cartItems : [];
+
+        let hasGlutenFree = /\b(gm|gluténmentes|glutenmentes|glutén mentes|gluten mentes)\b/i.test(noteLower);
+        let hasDairyNote = /\b(laktóz|laktoz|tejmentes|tej mentes|sajt nélkül|hollandi nélkül)\b/i.test(noteLower);
+        let hasFishNote = /\b(lazac|hal)\b/i.test(noteLower);
+        let hasVegaNote = /\b(vega|vegetáriánus|vegetarianus|húsmentes|husmentes)\b/i.test(noteLower);
+
+        items.forEach(cartItem => {
+            const pMap = cartItem.personData || {};
+            const cnt = cartItem.count || 1;
+
+            for (let p = 1; p <= cnt; p++) {
+                const pInfo = pMap[p] || {};
+                const fatType = pInfo.fatType || "Étolaj";
+
+                if (fatType === "Vaj") hasDairyNote = true;
+
+                if (cartItem.name === 'Benedict') {
+                    const bread = (pInfo.breadType || "");
+                    if (bread.includes('Gluténmentes')) hasGlutenFree = true;
+
+                    const bList = getBenedictToppingsList(pInfo);
+                    bList.forEach(bName => {
+                        if (bName.includes('Lazacos')) hasFishNote = true;
+                    });
+                }
+            }
+        });
+
+        if (hasGlutenFree) badges.push(`<span class="diet-badge diet-badge-gf">🌾 Gluténmentes</span>`);
+        if (hasVegaNote) badges.push(`<span class="diet-badge diet-badge-vega">🌿 Vega</span>`);
+        if (hasDairyNote) badges.push(`<span class="diet-badge diet-badge-dairy">🥛 Tej / Laktóz</span>`);
+        if (hasFishNote) badges.push(`<span class="diet-badge diet-badge-fish">🐟 Hal</span>`);
+
+        return badges;
+    }
+
+    function updateModalHeaderAndHighlights() {
+        const titleEl = document.getElementById('modal-title');
+        if (swapTargetIndex !== null && currentCartItems[swapTargetIndex]) {
+            const targetName = currentCartItems[swapTargetIndex].name;
+            const modeLabel = swapKeepToppings ? "feltéttel" : "feltét nélkül";
+            titleEl.innerText = `🔄 "${targetName}" cseréje (${modeLabel}) — válassz ételt`;
+        } else if (editingOrderId) {
+            titleEl.innerText = currentItem
+                ? `Módosítás (#${editingOrderId}) — ${currentItem}`
+                : `Módosítás (#${editingOrderId}) — Válassz ételt`;
+        } else if (!currentItem) {
+            titleEl.innerText = isRoomServiceOrder ? '🛎️ SZOBASZERVIZ — VÁLASSZ ÉTELT' : 'ÉTEL FELÜTÉSE';
+        } else {
+            titleEl.innerText = `${currentItem.toUpperCase()}`;
+        }
+
+        document.querySelectorAll('.modal-item-btn').forEach(b => {
+            const btnItem = b.getAttribute('data-item');
+            if (btnItem === 'Szobaszerviz') {
+                b.classList.toggle('active', isRoomServiceOrder && !currentItem && swapTargetIndex === null);
+                b.classList.remove('swap-target-hint');
+            } else {
+                b.classList.toggle('active', btnItem === currentItem && swapTargetIndex === null);
+                const isSwapCandidate = swapTargetIndex !== null &&
+                    currentCartItems[swapTargetIndex] &&
+                    btnItem !== currentCartItems[swapTargetIndex].name;
+                b.classList.toggle('swap-target-hint', isSwapCandidate);
+            }
+        });
+
+        const configArea = document.getElementById('single-item-config-area');
+        const emptyHint = document.getElementById('empty-dish-hint');
+        if (!currentItem) {
+            configArea.style.display = 'none';
+            emptyHint.style.display = 'block';
+            emptyHint.innerText = swapTargetIndex !== null
+                ? '🔄 Kattints fentről egy másik ételre a kiválasztott tétel lecseréléséhez!'
+                : '🛎️ Szobaszerviz aktív — válassz fentről egy ételt!';
+        } else {
+            configArea.style.display = 'block';
+            emptyHint.style.display = 'none';
+        }
+
+        const benSpinachBtn = document.getElementById('benedict-spinach-quick');
+        if (benSpinachBtn) {
+            benSpinachBtn.style.display = (currentItem === 'Benedict') ? 'flex' : 'none';
+        }
+
+        updateModalEtaPreview();
+    }
+
+    function appendBenedictSpinachNote() {
+        const noteInput = document.getElementById('order-note');
+        if (!noteInput) return;
+        const currentVal = noteInput.value.trim();
+        if (!currentVal) {
+            noteInput.value = "spenóttal";
+        } else if (!/spenót/i.test(currentVal)) {
+            noteInput.value = currentVal + ", spenóttal";
+        }
+        noteInput.focus();
+    }
+
+    function toggleModalSos() {
+        isSosOrder = !isSosOrder;
+        document.getElementById('modal-sos-btn').classList.toggle('selected', isSosOrder);
+        updateModalEtaPreview();
+    }
+
+    function toggleModalRoom() {
+        isRoomServiceOrder = !isRoomServiceOrder;
+        document.getElementById('modal-room-btn').classList.toggle('selected', isRoomServiceOrder);
+        updateModalHeaderAndHighlights();
+    }
+
+    function createDefaultPersonData(itemName) {
+        let defaultState = (itemName.includes('Tükörtojás') || itemName.includes('Eggs')) ? 'Sunny side up' : 'Közepes';
+        if (itemName === 'Főtt tojás') defaultState = '6 perc';
+        let defaultYellow = itemName === 'Egyedi tojás étel' ? 0 : 2;
+        return {
+            doneness: defaultState,
+            salt: 'Normál só',
+            fatType: 'Étolaj',
+            whole: 0,
+            white: 0,
+            yellow: defaultYellow,
+            toppings: ["Feltét nélkül"],
+            customBuffetOpen: false,
+            customExtras: [],
+            customBuffetText: "",
+            toppedCount: 0,
+            toppingSlots: [],
+            benedictToppings: [],
+            benedictSauce: "Hollandi mártással",
+            poachedCount: "1 db",
+            breadType: "English muffin"
+        };
+    }
+
+    function getBenedictToppingsList(pData) {
+        const allowedNames = benTop.map(b => b.name);
+        if (!pData) return [];
+        if (Array.isArray(pData.benedictToppings)) {
+            return pData.benedictToppings
+                .map(normalizeBenedictLabel)
+                .filter(name => allowedNames.includes(name));
+        }
+        if (pData.benedictType && !pData.benedictType.includes('Sima')) {
+            const norm = normalizeBenedictLabel(pData.benedictType);
+            return allowedNames.includes(norm) ? [norm] : [];
+        }
+        return [];
+    }
+
+    function formatToppingEntryList(rawToppings, rawExtras, rawCustomText) {
+        let tList = Array.isArray(rawToppings) ? [...rawToppings] : ["Feltét nélkül"];
+        const cExtras = Array.isArray(rawExtras) ? [...rawExtras] : [];
+        const customBuffet = (rawCustomText || "").trim();
+
+        const extraCombined = [];
+        cExtras.forEach(exName => {
+            const found = buffetExtras.find(be => be.name === exName);
+            extraCombined.push(found ? `${found.icon} ${found.name}` : `➕ ${exName}`);
+        });
+        if (customBuffet) extraCombined.push(`➕ ${customBuffet}`);
+
+        if (extraCombined.length > 0) {
+            tList = tList.filter(t => t !== "Feltét nélkül").concat(extraCombined);
+        }
+        if (tList.length === 0) tList = ["Feltét nélkül"];
+
+        return tList.map(t => {
+            if (t === "Hagyma") return "🧅 Hagyma";
+            if (t === "Gomba") return "🍄 Gomba";
+            if (t === "Paprika") return "🫑 Paprika";
+            if (t === "Paradicsom") return "🍅 Paradicsom";
+            if (t === "Petrezselyem") return "🌿 Petrezselyem";
+            if (t === "Spenót") return "🥬 Spenót";
+            if (t === "Bacon") return "🥓 Bacon";
+            if (t === "Sonka") return "🍖 Sonka";
+            if (t === "Kolbász") return "🫘 Kolbász";
+            if (t === "Sajt") return "🧀 Sajt";
+            return t;
+        });
+    }
+
+    function ensurePartialSlotsArray(pObj, totalCount) {
+        const maxTopped = Math.max(0, totalCount || 1);
+        const count = Math.min(maxTopped, Math.max(0, parseInt(pObj.toppedCount || 0, 10) || 0));
+        pObj.toppedCount = count;
+
+        if (!Array.isArray(pObj.toppingSlots)) {
+            pObj.toppingSlots = [];
+        }
+
+        const existingNonEmpty = (Array.isArray(pObj.toppings) ? pObj.toppings : []).filter(t => t && t !== "Feltét nélkül");
+        while (pObj.toppingSlots.length < count) {
+            const seedTops = pObj.toppingSlots.length === 0 && existingNonEmpty.length > 0
+                ? existingNonEmpty
+                : (pObj.toppingSlots.length > 0 ? pObj.toppingSlots[pObj.toppingSlots.length - 1].toppings : ["Sajt"]);
+            pObj.toppingSlots.push(createToppingSlotObject(seedTops));
+        }
+        if (pObj.toppingSlots.length > count) {
+            pObj.toppingSlots = pObj.toppingSlots.slice(0, count);
+        }
+        return pObj.toppingSlots;
+    }
+
+    function buildCartItemDetailText(itemName, count, pDataMap, groupArr) {
+        const safeCount = Math.max(1, count || 1);
+        const safeGroup = Array.isArray(groupArr) ? groupArr : [];
+
+        if (isPartialToppingDish(itemName)) {
+            const pObj = (pDataMap && pDataMap[1]) || createDefaultPersonData(itemName);
+            const slots = ensurePartialSlotsArray(pObj, safeCount);
+            const doneness = pObj.doneness || "Sunny side up";
+            const salt = pObj.salt || "Normál só";
+            const fatType = pObj.fatType || "Étolaj";
+            const fatStr = fatType !== "Étolaj" ? ` • ${fatType}` : "";
+
+            if (slots.length === 0) {
+                return `${safeCount} db • ${doneness} • ${salt}${fatStr} • Feltét nélkül`;
+            }
+
+            const slotParts = slots.map((sl, idx) => {
+                const formatted = formatToppingEntryList(sl.toppings, sl.customExtras, sl.customBuffetText).join(', ');
+                return `${idx + 1}. feltétes: ${formatted}`;
+            });
+            return `${safeCount} db (${slots.length} feltétes) • ${doneness} • ${salt}${fatStr} • ${slotParts.join(' | ')}`;
+        }
+
+        let parts = [];
+        for (let p = 1; p <= safeCount; p++) {
+            const pObj = (pDataMap && pDataMap[p]) || createDefaultPersonData(itemName);
+            const prefix = safeCount > 1 ? `${p}. ` : "";
+            const grpTag = (isGroupableDish(itemName) && safeGroup.includes(p)) ? " [🔗]" : "";
+
+            if (itemName === 'Benedict') {
+                const bList = getBenedictToppingsList(pObj);
+                const bType = bList.length > 0 ? bList.join(' + ') : "Sima";
+                const bEggs = pObj.poachedCount || "1 db";
+                const bSauce = pObj.benedictSauce || "Hollandi mártással";
+                const bBread = pObj.breadType || "English muffin";
+                parts.push(`${prefix}${bType} • ${bEggs} • ${bSauce} • ${bBread}`);
+            } else if (itemName === 'Bugyantott tojás') {
+                parts.push(`${prefix}Hollandi mártással`);
+            } else if (itemName === 'Főtt tojás') {
+                parts.push(`${prefix}${pObj.doneness || "6 perc"} • ${pObj.salt || "Normál só"}`);
+            } else {
+                const doneness = pObj.doneness || "Közepes";
+                const salt = pObj.salt || "Normál só";
+                const fatType = pObj.fatType || "Étolaj";
+                const topStr = formatToppingEntryList(pObj.toppings, pObj.customExtras, pObj.customBuffetText).join(', ');
+                const fatStr = fatType !== "Étolaj" ? ` • ${fatType}` : "";
+
+                if (itemName === 'Egyedi tojás étel') {
+                    const eggBits = [];
+                    if ((pObj.whole || 0) > 0) eggBits.push(`Egész:${pObj.whole}`);
+                    if ((pObj.white || 0) > 0) eggBits.push(`Fehérje:${pObj.white}`);
+                    if ((pObj.yellow || 0) > 0) eggBits.push(`Sárgája:${pObj.yellow}`);
+                    const eggInfo = eggBits.length > 0 ? ` (${eggBits.join(', ')})` : "";
+                    parts.push(`${prefix}${doneness}${eggInfo} • ${salt}${fatStr} • ${topStr}${grpTag}`);
+                } else {
+                    parts.push(`${prefix}${doneness} • ${salt}${fatStr} • ${topStr}${grpTag}`);
+                }
+            }
+        }
+
+        return parts.join(' | ');
+    }
+
+    function buildCartItemObject(itemName, count, pDataMap, groupArr) {
+        let structuredLines = [];
+        let summaryText = "";
+        const safeCount = Math.max(1, count || 1);
+        const safeGroup = Array.isArray(groupArr) ? groupArr.filter(idx => idx >= 1 && idx <= safeCount) : [];
+
+        if (itemName === 'Főtt tojás') {
+            for (let p = 1; p <= safeCount; p++) {
+                const pObj = (pDataMap && pDataMap[p]) || createDefaultPersonData(itemName);
+                let doneness = pObj.doneness || "6 perc";
+                let salt = pObj.salt || "Normál só";
+                structuredLines.push(`• <b>${p}. állag:</b> <span style="color:#fde047; font-weight:bold;">${doneness}</span> — ${salt}`);
+            }
+            summaryText = `${safeCount} db`;
+        } else if (itemName === 'Bugyantott tojás') {
+            for (let p = 1; p <= safeCount; p++) {
+                structuredLines.push(`• <b>${p}. állag:</b> Hollandi mártással`);
+            }
+            summaryText = `${safeCount} db`;
+        } else if (itemName === 'Benedict') {
+            for (let p = 1; p <= safeCount; p++) {
+                const pObj = (pDataMap && pDataMap[p]) || createDefaultPersonData(itemName);
+                let bList = getBenedictToppingsList(pObj);
+                let bSauce = pObj.benedictSauce || "Hollandi mártással";
+                let bEggs = pObj.poachedCount || "1 db";
+                let bBread = pObj.breadType || "English muffin";
+
+                let bTypeLabel = bList.length > 0 ? bList.join(' + ') : "Sima (Hús nélkül)";
+
+                let dotColor = "⚪";
+                let rowClass = "kitchen-row-sima";
+                if (bList.length > 1) {
+                    dotColor = "🟣";
+                    rowClass = "kitchen-row-combo";
+                } else if (bList.length === 1) {
+                    let single = bList[0];
+                    if (single.includes('Lazacos')) { dotColor = "🔵"; rowClass = "kitchen-row-lazacos"; }
+                    else if (single.includes('Baconös')) { dotColor = "🔴"; rowClass = "kitchen-row-baconos"; }
+                    else if (single.includes('Gombás')) { dotColor = "🍄"; rowClass = "kitchen-row-forester"; }
+                }
+
+                let breadBadge = ` [${bBread}]`;
+                if (bBread.includes('Gluténmentes')) breadBadge = ' 🌾 [Gluténmentes bagett]';
+                else if (bBread.includes('Muffin nélkül')) breadBadge = ' 🚫 [Muffin nélkül]';
+
+                let sauceBadge = '';
+                if (bSauce.includes('nélkül')) sauceBadge = ' 🚫 [Mártás nélkül]';
+                else if (bSauce.includes('Extra')) sauceBadge = ' ➕ [Extra hollandi]';
+
+                structuredLines.push(`
+                    <div class="${rowClass}" style="margin:4px 0; padding:6px 10px; border-radius:6px;">
+                        • <b>${p}. állag:</b> ${dotColor} <b>Benedict (${bTypeLabel})</b> | ${bEggs} | ${bSauce}${breadBadge}${sauceBadge}
+                    </div>`);
+            }
+            summaryText = `${safeCount} adag Benedict`;
+        } else if (isPartialToppingDish(itemName)) {
+            const pObj = clonePersonConfig((pDataMap && pDataMap[1]), itemName);
+            const slots = ensurePartialSlotsArray(pObj, safeCount);
+            const doneness = pObj.doneness || "Sunny side up";
+            const salt = pObj.salt || "Normál só";
+            const fatType = pObj.fatType || "Étolaj";
+            const fatSuffix = fatType === "Vaj"
+                ? ` | <span style="color:#facc15;">🧈 Vajjal</span>`
+                : (fatType === "Olívaolaj" ? ` | <span style="color:#86efac;">🫒 Olívaolajjal</span>` : "");
+
+            let slotsHtml = "";
+            if (slots.length === 0) {
+                slotsHtml = `<br>👉 Feltét: <span style="color:#cbd5e1; font-weight:800;">Feltét nélkül</span>`;
+            } else {
+                const slotLines = slots.map((sl, idx) => {
+                    const formatted = formatToppingEntryList(sl.toppings, sl.customExtras, sl.customBuffetText).join(', ');
+                    return `<div style="margin-top:3px;">👉 <b>${idx + 1}. feltétes db:</b> <span style="color:#4ade80; font-weight:900;">${formatted}</span></div>`;
+                });
+                slotsHtml = slotLines.join('');
+            }
+
+            structuredLines.push(`
+                <div class="kitchen-row-egg">
+                    • <b>${safeCount} db:</b> <span style="color:#fde047; font-size:15px; font-weight:900;">${doneness}</span> | <b>${salt}</b>${fatSuffix}
+                    ${slotsHtml}
+                </div>`);
+            summaryText = `${safeCount} db`;
+        } else {
+            for (let p = 1; p <= safeCount; p++) {
+                let pObj = (pDataMap && pDataMap[p]) || createDefaultPersonData(itemName);
+                let doneness = pObj.doneness || "Közepes";
+                let salt = pObj.salt || "Normál só";
+                let fatType = pObj.fatType || "Étolaj";
+                let formattedToppings = formatToppingEntryList(pObj.toppings, pObj.customExtras, pObj.customBuffetText).join(', ');
+
+                let fatSuffix = fatType === "Vaj"
+                    ? ` | <span style="color:#facc15;">🧈 Vajjal</span>`
+                    : (fatType === "Olívaolaj" ? ` | <span style="color:#86efac;">🫒 Olívaolajjal</span>` : "");
+
+                let groupBadge = (isGroupableDish(itemName) && safeGroup.includes(p))
+                    ? ` <span style="color:#93c5fd; font-size:11px; font-weight:800;">[🔗 Egyforma]</span>`
+                    : "";
+
+                if (itemName === 'Egyedi tojás étel') {
+                    let wh = pObj.whole || 0;
+                    let w = pObj.white || 0;
+                    let y = pObj.yellow || 0;
+
+                    let eggParts = [];
+                    if (wh > 0) eggParts.push(`<span style="color:#facc15;">🥚 Egész: ${wh}</span>`);
+                    if (w > 0) eggParts.push(`<span style="color:#60a5fa;">⚪️ Fehérje: ${w}</span>`);
+                    if (y > 0) eggParts.push(`<span style="color:#fb923c;">🟠 Sárgája: ${y}</span>`);
+                    let eggStr = eggParts.join(' | ');
+
+                    structuredLines.push(`
+                        <div class="kitchen-row-egg">
+                            • <b>${p}. állag:</b>${groupBadge} <span style="color:#fde047; font-weight:bold;">${doneness}</span> | ${salt}${fatSuffix}<br>
+                            👉 ${eggStr}<br>
+                            👉 Feltét: <span style="color:#4ade80; font-weight:900;">${formattedToppings}</span>
+                        </div>`);
+                } else {
+                    structuredLines.push(`
+                        <div class="kitchen-row-egg">
+                            • <b>${p}. állag:</b>${groupBadge} <span style="color:#fde047; font-size:15px; font-weight:900;">${doneness}</span> | <b>${salt}</b>${fatSuffix}<br>
+                            👉 Feltét: <span style="color:#4ade80; font-size:15px; font-weight:900;">${formattedToppings}</span>
+                        </div>`);
+                }
+            }
+            summaryText = `${safeCount} db étel`;
+        }
+
+        const cleanPersonData = {};
+        for (let p = 1; p <= safeCount; p++) {
+            cleanPersonData[p] = clonePersonConfig((pDataMap && pDataMap[p]), itemName);
+            if (isPartialToppingDish(itemName) && p === 1) {
+                ensurePartialSlotsArray(cleanPersonData[1], safeCount);
+            }
+        }
+
+        return {
+            name: itemName,
+            count: safeCount,
+            summary: summaryText,
+            detailText: buildCartItemDetailText(itemName, safeCount, cleanPersonData, safeGroup),
+            personData: cleanPersonData,
+            sameGroupIndices: safeGroup,
+            structuredLines: structuredLines
+        };
+    }
+
+    function syncCurrentItemIntoCart() {
+        if (!currentItem || swapTargetIndex !== null) return;
+        const built = buildCartItemObject(currentItem, selectedEggCount, personData, sameGroupIndices);
+        const existingIdx = currentCartItems.findIndex(i => i.name === currentItem);
+        if (existingIdx !== -1) {
+            currentCartItems[existingIdx] = built;
+        } else {
+            currentCartItems.push(built);
+        }
+        renderCartItemsList();
+        updateModalEtaPreview();
+    }
+
+    function extractTransferableToppings(sourceItem, newItemName, targetCount) {
+        const pMap = (sourceItem && sourceItem.personData) || {};
+        const p1 = pMap[1] || createDefaultPersonData(sourceItem ? sourceItem.name : "Rántotta");
+
+        let collectedSlots = [];
+        if (isPartialToppingDish(sourceItem.name)) {
+            const slots = ensurePartialSlotsArray(clonePersonConfig(p1, sourceItem.name), sourceItem.count || 1);
+            collectedSlots = slots.map(s => createToppingSlotObject(s.toppings));
+        } else {
+            const cnt = Math.max(1, sourceItem.count || 1);
+            for (let p = 1; p <= cnt; p++) {
+                const po = pMap[p] || p1;
+                const nonEmpty = (Array.isArray(po.toppings) ? po.toppings : []).filter(t => t && t !== "Feltét nélkül");
+                if (nonEmpty.length > 0) {
+                    collectedSlots.push({
+                        toppings: [...nonEmpty],
+                        customBuffetOpen: !!po.customBuffetOpen,
+                        customExtras: Array.isArray(po.customExtras) ? [...po.customExtras] : [],
+                        customBuffetText: po.customBuffetText || ""
+                    });
+                }
+            }
+        }
+
+        const freshData = {};
+        for (let p = 1; p <= targetCount; p++) {
+            freshData[p] = createDefaultPersonData(newItemName);
+        }
+
+        if (collectedSlots.length === 0) {
+            return freshData;
+        }
+
+        if (isPartialToppingDish(newItemName)) {
+            const cappedCount = Math.min(targetCount, collectedSlots.length);
+            freshData[1].toppedCount = cappedCount;
+            freshData[1].toppingSlots = collectedSlots.slice(0, cappedCount);
+            return freshData;
+        }
+
+        if (newItemName === "Benedict") {
+            const allNames = collectedSlots.flatMap(s => s.toppings || []);
+            const mappedBen = [];
+            if (allNames.includes("Bacon")) mappedBen.push("Baconös");
+            if (allNames.includes("Gomba")) mappedBen.push("Gombás");
+            for (let p = 1; p <= targetCount; p++) {
+                freshData[p].benedictToppings = [...mappedBen];
+            }
+            return freshData;
+        }
+
+        if (newItemName === "Főtt tojás" || newItemName === "Bugyantott tojás") {
+            return freshData;
+        }
+
+        for (let p = 1; p <= targetCount; p++) {
+            const srcSlot = collectedSlots[Math.min(p - 1, collectedSlots.length - 1)];
+            freshData[p].toppings = [...srcSlot.toppings];
+            freshData[p].customBuffetOpen = !!srcSlot.customBuffetOpen;
+            freshData[p].customExtras = [...(srcSlot.customExtras || [])];
+            freshData[p].customBuffetText = srcSlot.customBuffetText || "";
+        }
+        return freshData;
+    }
+
+    function startSwapCartItem(index, keepToppings = true) {
+        if (index < 0 || index >= currentCartItems.length) return;
+        if (currentItem && swapTargetIndex === null) {
+            syncCurrentItemIntoCart();
+        }
+        if (swapTargetIndex === index && swapKeepToppings === keepToppings) {
+            cancelSwapMode();
+            return;
+        }
+        swapTargetIndex = index;
+        swapKeepToppings = !!keepToppings;
+        currentItem = "";
+        selectedEggCount = 1;
+        personData = {};
+        sameGroupIndices = [];
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+    }
+
+    function toggleSwapKeepToppings() {
+        if (swapTargetIndex === null) return;
+        swapKeepToppings = !swapKeepToppings;
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+    }
+
+    function cancelSwapMode() {
+        swapTargetIndex = null;
+        swapKeepToppings = true;
+        if (currentCartItems.length > 0) {
+            const first = currentCartItems[0];
+            currentItem = first.name;
+            selectedEggCount = first.count || 1;
+            personData = JSON.parse(JSON.stringify(first.personData || {}));
+            sameGroupIndices = Array.isArray(first.sameGroupIndices) ? [...first.sameGroupIndices] : [];
+            openModalConfig(currentItem);
+        }
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+    }
+
+    function applySwapToTarget(newItemName) {
+        if (swapTargetIndex === null || !currentCartItems[swapTargetIndex]) return false;
+        const oldItem = currentCartItems[swapTargetIndex];
+        const targetCount = oldItem.count || 1;
+
+        let nextPersonData = {};
+        if (swapKeepToppings) {
+            nextPersonData = extractTransferableToppings(oldItem, newItemName, targetCount);
+        } else {
+            for (let p = 1; p <= targetCount; p++) {
+                nextPersonData[p] = createDefaultPersonData(newItemName);
+            }
+        }
+
+        const replacedObj = buildCartItemObject(newItemName, targetCount, nextPersonData, []);
+
+        const duplicateIdx = currentCartItems.findIndex((it, idx) => idx !== swapTargetIndex && it.name === newItemName);
+        if (duplicateIdx !== -1) {
+            currentCartItems.splice(swapTargetIndex, 1);
+            const finalIdx = duplicateIdx > swapTargetIndex ? duplicateIdx - 1 : duplicateIdx;
+            currentCartItems[finalIdx] = replacedObj;
+        } else {
+            currentCartItems[swapTargetIndex] = replacedObj;
+        }
+
+        swapTargetIndex = null;
+        swapKeepToppings = true;
+        currentItem = replacedObj.name;
+        selectedEggCount = replacedObj.count;
+        personData = JSON.parse(JSON.stringify(replacedObj.personData));
+        sameGroupIndices = [];
+
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+        openModalConfig(currentItem);
+        return true;
+    }
+
+    function switchModalItem(newItemName) {
+        if (newItemName === 'Szobaszerviz') {
+            isRoomServiceOrder = !isRoomServiceOrder;
+            document.getElementById('modal-room-btn').classList.toggle('selected', isRoomServiceOrder);
+            updateModalHeaderAndHighlights();
+            return;
+        }
+
+        if (swapTargetIndex !== null) {
+            applySwapToTarget(newItemName);
+            return;
+        }
+
+        if (currentItem && currentItem !== newItemName) {
+            syncCurrentItemIntoCart();
+        }
+
+        const existingInCart = currentCartItems.find(i => i.name === newItemName);
+        if (existingInCart) {
+            currentItem = existingInCart.name;
+            selectedEggCount = existingInCart.count || 1;
+            personData = JSON.parse(JSON.stringify(existingInCart.personData || {}));
+            sameGroupIndices = Array.isArray(existingInCart.sameGroupIndices)
+                ? existingInCart.sameGroupIndices.filter(idx => idx >= 1 && idx <= selectedEggCount)
+                : [];
+        } else {
+            currentItem = newItemName;
+            selectedEggCount = 1;
+            sameGroupIndices = [];
+            personData = { 1: createDefaultPersonData(newItemName) };
+        }
+
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+        openModalConfig(currentItem);
+    }
+
+    function openModal(name, editOrder = null) {
+        editingOrderId = editOrder ? editOrder.id : null;
+        currentCartItems = [];
+        swapTargetIndex = null;
+        swapKeepToppings = true;
+        sameGroupIndices = [];
+        isSosOrder = editOrder ? (editOrder.isSos || false) : false;
+        isRoomServiceOrder = editOrder ? (editOrder.isRoomService || (name === 'Szobaszerviz')) : (name === 'Szobaszerviz');
+
+        document.getElementById('modal-sos-btn').classList.toggle('selected', isSosOrder);
+        document.getElementById('modal-room-btn').classList.toggle('selected', isRoomServiceOrder);
+
+        if (editOrder && Array.isArray(editOrder.cartItems)) {
+            currentCartItems = editOrder.cartItems.map(ci => buildCartItemObject(
+                ci.name,
+                ci.count || 1,
+                ci.personData || {},
+                ci.sameGroupIndices || []
+            ));
+            document.getElementById('order-note').value = editOrder.customNote || "";
+        } else {
+            document.getElementById('order-note').value = "";
+        }
+
+        if (currentCartItems.length === 0) {
+            if (name === 'Szobaszerviz') {
+                currentItem = "";
+                selectedEggCount = 1;
+                personData = {};
+                sameGroupIndices = [];
+            } else {
+                currentItem = name;
+                selectedEggCount = 1;
+                sameGroupIndices = [];
+                personData = { 1: createDefaultPersonData(currentItem) };
+            }
+        } else {
+            const firstItem = currentCartItems[0];
+            currentItem = firstItem.name;
+            selectedEggCount = firstItem.count || 1;
+            personData = JSON.parse(JSON.stringify(firstItem.personData || {}));
+            sameGroupIndices = Array.isArray(firstItem.sameGroupIndices)
+                ? firstItem.sameGroupIndices.filter(idx => idx >= 1 && idx <= selectedEggCount)
+                : [];
+        }
+
+        document.getElementById('modal-save-btn').innerText = editingOrderId ? 'Módosítás mentése ✓' : 'Rendelés beküldése a konyhára ✓';
+
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+        if (currentItem) {
+            openModalConfig(currentItem);
+        }
+
+        const modalEl = document.getElementById('itemModal');
+        const modalContentEl = modalEl.querySelector('.modal-content');
+        modalEl.style.display = 'flex';
+        modalEl.scrollTop = 0;
+        if (modalContentEl) modalContentEl.scrollTop = 0;
+    }
+
+    function openModalConfig(name) {
+        if (!name) return;
+        let eggSec = document.getElementById('egg-count-section');
+        let eggGrid = document.getElementById('egg-count-grid');
+        let eggTitle = document.getElementById('egg-count-title');
+
+        eggSec.style.display = 'block';
+        eggTitle.innerText = isPartialToppingDish(name)
+            ? "Tojások darabszáma (egy adagban)"
+            : "Darabszám / Adagszám";
+
+        eggGrid.innerHTML = "";
+        for (let i = 1; i <= 10; i++) {
+            let d = document.createElement('div');
+            d.className = 'opt-btn' + (i === selectedEggCount ? ' selected' : '');
+            d.innerText = i; 
+            d.addEventListener('click', (function(num) {
+                return function() { changeEggCount(num, name); };
+            })(i));
+            eggGrid.appendChild(d);
+        }
+
+        renderMultiPersonInputs(name);
+    }
+
+    function changeEggCount(count, name) {
+        selectedEggCount = count;
+        sameGroupIndices = sameGroupIndices.filter(idx => idx >= 1 && idx <= count);
+        if (sameGroupIndices.length < 2) sameGroupIndices = [];
+
+        document.querySelectorAll('#egg-count-grid .opt-btn').forEach((b, idx) => {
+            b.classList.toggle('selected', idx === (count - 1));
+        });
+
+        for (let i = 1; i <= count; i++) {
+            if (!personData[i]) {
+                personData[i] = createDefaultPersonData(name);
+            }
+        }
+        if (isPartialToppingDish(name)) {
+            if (!personData[1]) personData[1] = createDefaultPersonData(name);
+            if ((personData[1].toppedCount || 0) > count) {
+                personData[1].toppedCount = count;
+            }
+            ensurePartialSlotsArray(personData[1], count);
+        }
+        renderMultiPersonInputs(name);
+    }
+
+    function renderCartItemsList() {
+        let box = document.getElementById('multi-order-section');
+        let listContainer = document.getElementById('multi-items-list');
+        if (currentCartItems.length === 0) {
+            box.style.display = 'none';
+            return;
+        }
+        box.style.display = 'block';
+        listContainer.innerHTML = "";
+        currentCartItems.forEach((item, index) => {
+            const isSwapping = swapTargetIndex === index;
+            const isActiveBadge = (!isSwapping && item.name === currentItem)
+                ? ` <span style="color:#fde047; font-weight:900;">[Aktív]</span>`
+                : '';
+            const detailStr = item.detailText || buildCartItemDetailText(
+                item.name,
+                item.count || 1,
+                item.personData || {},
+                item.sameGroupIndices || []
+            );
+            const swapNotice = isSwapping
+                ? `<div class="swap-banner">
+                    <span>🔄 Csere <b>${swapKeepToppings ? "feltéttel" : "feltét nélkül"}</b> — válassz ételt fentről!</span>
+                    <span>
+                        <button type="button" class="swap-mode-toggle-btn" onclick="toggleSwapKeepToppings()">${swapKeepToppings ? "→ Feltét nélkülre" : "→ Feltéttel"}</button>
+                        <button type="button" onclick="cancelSwapMode()" style="background:rgba(0,0,0,0.45); color:#fff; border:1px solid #fff; border-radius:4px; padding:2px 6px; margin-left:4px; cursor:pointer; font-size:10px;">Mégse</button>
+                    </span>
+                   </div>`
+                : '';
+
+            listContainer.innerHTML += `
+                <div class="multi-item-row${isSwapping ? ' swapping' : ''}">
+                    <div class="multi-item-info">
+                        <b>${index+1}. ${item.name}</b> (${item.count} db)${isActiveBadge}
+                        <div class="multi-item-detail">🍽️ ${detailStr}</div>
+                        ${swapNotice}
+                    </div>
+                    <div class="multi-item-actions">
+                        <button type="button" class="btn-cart-swap-keep${isSwapping && swapKeepToppings ? ' swap active' : ''}" onclick="startSwapCartItem(${index}, true)">🔄 Csere feltéttel</button>
+                        <button type="button" class="btn-cart-swap-clean${isSwapping && !swapKeepToppings ? ' swap active' : ''}" onclick="startSwapCartItem(${index}, false)">🔄 Csere feltét nélkül</button>
+                        <button type="button" class="btn-cart-edit" onclick="editCartItem(${index})">Szerkeszt</button>
+                        <button type="button" class="btn-cart-del" onclick="removeCartItem(${index})">Törlés</button>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function editCartItem(index) {
+        if (currentItem && swapTargetIndex === null) {
+            syncCurrentItemIntoCart();
+        }
+        swapTargetIndex = null;
+        swapKeepToppings = true;
+        let target = currentCartItems[index];
+        if (!target) return;
+
+        currentItem = target.name;
+        selectedEggCount = target.count || 1;
+        personData = JSON.parse(JSON.stringify(target.personData || {}));
+        sameGroupIndices = Array.isArray(target.sameGroupIndices)
+            ? target.sameGroupIndices.filter(idx => idx >= 1 && idx <= selectedEggCount)
+            : [];
+        if (sameGroupIndices.length < 2) sameGroupIndices = [];
+
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+        openModalConfig(currentItem);
+    }
+
+    function removeCartItem(index) {
+        if (swapTargetIndex === index) swapTargetIndex = null;
+        else if (swapTargetIndex !== null && swapTargetIndex > index) swapTargetIndex--;
+
+        const removed = currentCartItems[index];
+        currentCartItems.splice(index, 1);
+        if (removed && removed.name === currentItem) {
+            if (currentCartItems.length > 0) {
+                const next = currentCartItems[0];
+                currentItem = next.name;
+                selectedEggCount = next.count || 1;
+                personData = JSON.parse(JSON.stringify(next.personData || {}));
+                sameGroupIndices = Array.isArray(next.sameGroupIndices) ? [...next.sameGroupIndices] : [];
+                openModalConfig(currentItem);
+            } else {
+                currentItem = "";
+                selectedEggCount = 1;
+                personData = {};
+                sameGroupIndices = [];
+            }
+        }
+        renderCartItemsList();
+        updateModalHeaderAndHighlights();
+    }
+
+    function renderToppingPickerBlock(container, opts) {
+        const {
+            toppingsArr,
+            customExtrasArr,
+            customBuffetOpen,
+            customBuffetText,
+            onQuickAll,
+            onQuickVeg,
+            onQuickNone,
+            onToggleCustomBox,
+            onTogglePreset,
+            onCustomTextInput,
+            onToggleTopping
+        } = opts;
+
+        const hasCustomText = !!(customBuffetText && customBuffetText.trim().length > 0);
+        const hasCustomPreset = Array.isArray(customExtrasArr) && customExtrasArr.length > 0;
+        const isCustomOpen = !!(customBuffetOpen || hasCustomText || hasCustomPreset);
+
+        const presetButtonsHtml = buffetExtras.map(ex => {
+            const active = (customExtrasArr || []).includes(ex.name);
+            return `<div class="custom-preset-btn${active ? ' active' : ''}">${active ? '✓ ' : ''}${ex.icon} ${ex.name}</div>`;
+        }).join('');
+
+        container.innerHTML = `
+            <div style="margin-top:6px; display:grid; grid-template-columns: repeat(4, 1fr); gap:5px;">
+                <div class="opt-btn quick-all-btn" style="background:#1e3a8a; border-color:#3b82f6; font-weight:bold; font-size:11px;">✨ Minden</div>
+                <div class="opt-btn quick-veg-btn" style="background:#065f46; border-color:#34d399; font-weight:bold; font-size:11px;">🌿 Zöldség</div>
+                <div class="opt-btn quick-none-btn" style="background:#7f1d1d; border-color:#ef4444; font-weight:bold; font-size:11px;">❌ Semmi</div>
+                <div class="opt-btn quick-custom-btn" style="background:#0c4a6e; border-color:#38bdf8; font-weight:bold; font-size:11px;">➕ Egyedi</div>
+            </div>
+            <div class="custom-buffet-box" style="display:${isCustomOpen ? 'block' : 'none'};">
+                <div style="font-size:10px; color:#7dd3fc; font-weight:bold; margin-bottom:5px;">Hozott / svédasztalos feltétek:</div>
+                <div class="custom-buffet-presets">${presetButtonsHtml}</div>
+                <input type="text" class="custom-buffet-input" value="${(customBuffetText || '').replace(/"/g, '&quot;')}" placeholder="Egyéb kézi extra (ha nem a fenti 7)...">
+            </div>
+            <div class="categories-wrapper">
+                <div class="category-box">
+                    <div class="category-title veg">🌿 Zöldségek (Színes)</div>
+                    <div class="category-grid veg-subgrid"></div>
+                </div>
+                <div class="category-box">
+                    <div class="category-title meat">🥩 Húsok / Sajt</div>
+                    <div class="category-grid meat-subgrid"></div>
+                </div>
+            </div>
+        `;
+
+        container.querySelector('.quick-all-btn').addEventListener('click', onQuickAll);
+        container.querySelector('.quick-veg-btn').addEventListener('click', onQuickVeg);
+        container.querySelector('.quick-none-btn').addEventListener('click', onQuickNone);
+        container.querySelector('.quick-custom-btn').addEventListener('click', onToggleCustomBox);
+
+        const presetEls = container.querySelectorAll('.custom-preset-btn');
+        buffetExtras.forEach((ex, idx) => {
+            if (presetEls[idx]) {
+                presetEls[idx].addEventListener('click', () => onTogglePreset(ex.name));
+            }
+        });
+
+        const cInput = container.querySelector('.custom-buffet-input');
+        if (cInput) {
+            cInput.addEventListener('input', (e) => onCustomTextInput(e.target.value));
+        }
+
+        const vegGrid = container.querySelector('.veg-subgrid');
+        const meatGrid = container.querySelector('.meat-subgrid');
+        const safeTops = Array.isArray(toppingsArr) ? toppingsArr : ["Feltét nélkül"];
+
+        vegTop.forEach(t => {
+            const d = document.createElement('div');
+            const isSel = safeTops.includes(t.name);
+            d.className = `opt-btn topping-btn ${t.css}` + (isSel ? ' selected' : '');
+            d.innerHTML = `${t.icon} ${t.name}`;
+            d.addEventListener('click', () => onToggleTopping(t.name));
+            vegGrid.appendChild(d);
+        });
+
+        meatTop.forEach(t => {
+            const d = document.createElement('div');
+            const isSel = safeTops.includes(t.name);
+            d.className = `opt-btn topping-btn ${t.css || ''}` + (isSel ? ' selected' : '');
+            d.innerHTML = `${t.icon} ${t.name}`;
+            d.addEventListener('click', () => onToggleTopping(t.name));
+            meatGrid.appendChild(d);
+        });
+    }
+
+    function renderPartialToppingConfig(container, name, totalCount) {
+        if (!personData[1]) personData[1] = createDefaultPersonData(name);
+        const p1 = personData[1];
+        const slots = ensurePartialSlotsArray(p1, totalCount);
+        const activeTopped = slots.length;
+
+        const box = document.createElement('div');
+        box.className = 'partial-toppings-box';
+
+        let countBtnsHtml = "";
+        for (let k = 0; k <= totalCount; k++) {
+            const isSel = k === activeTopped;
+            const label = k === 0 ? "0 (Feltét nélkül)" : `${k} db`;
+            countBtnsHtml += `<div class="opt-btn${isSel ? ' selected' : ''}" data-top-cnt="${k}">${label}</div>`;
+        }
+
+        box.innerHTML = `
+            <div class="partial-toppings-header">🍽️ Ebből hány darabra kérsz feltétet? (${totalCount} tojásból)</div>
+            <div class="options-grid" style="grid-template-columns: repeat(${Math.min(totalCount + 1, 3)}, 1fr); gap:6px;">${countBtnsHtml}</div>
+            <div class="partial-slots-host"></div>
+        `;
+
+        box.querySelectorAll('[data-top-cnt]').forEach(btn => {
+            const k = parseInt(btn.getAttribute('data-top-cnt'), 10);
+            btn.addEventListener('click', () => {
+                p1.toppedCount = k;
+                ensurePartialSlotsArray(p1, totalCount);
+                renderMultiPersonInputs(name);
+            });
+        });
+
+        const slotsHost = box.querySelector('.partial-slots-host');
+        if (activeTopped === 0) {
+            slotsHost.innerHTML = `<div style="margin-top:8px; font-size:12px; color:#cbd5e1; font-weight:700;">👉 Mind a ${totalCount} darab feltét nélkül készül.</div>`;
+        } else {
+            slots.forEach((slotObj, sIdx) => {
+                const slotCard = document.createElement('div');
+                slotCard.className = 'topping-slot-card';
+                slotCard.innerHTML = `<div class="topping-slot-title">🥗 ${sIdx + 1}. feltétes darab feltétei:</div><div class="slot-picker-host"></div>`;
+                slotsHost.appendChild(slotCard);
+
+                renderToppingPickerBlock(slotCard.querySelector('.slot-picker-host'), {
+                    toppingsArr: slotObj.toppings,
+                    customExtrasArr: slotObj.customExtras,
+                    customBuffetOpen: slotObj.customBuffetOpen,
+                    customBuffetText: slotObj.customBuffetText,
+                    onQuickAll: () => {
+                        slotObj.toppings = getStandardAllToppingsNames();
+                        renderMultiPersonInputs(name);
+                    },
+                    onQuickVeg: () => {
+                        slotObj.toppings = getStandardVegNames();
+                        renderMultiPersonInputs(name);
+                    },
+                    onQuickNone: () => {
+                        slotObj.toppings = ["Feltét nélkül"];
+                        slotObj.customExtras = [];
+                        slotObj.customBuffetText = "";
+                        slotObj.customBuffetOpen = false;
+                        renderMultiPersonInputs(name);
+                    },
+                    onToggleCustomBox: () => {
+                        slotObj.customBuffetOpen = !slotObj.customBuffetOpen;
+                        renderMultiPersonInputs(name);
+                    },
+                    onTogglePreset: (extraName) => {
+                        if (!Array.isArray(slotObj.customExtras)) slotObj.customExtras = [];
+                        if (slotObj.customExtras.includes(extraName)) {
+                            slotObj.customExtras = slotObj.customExtras.filter(x => x !== extraName);
+                        } else {
+                            slotObj.customExtras.push(extraName);
+                            slotObj.toppings = (slotObj.toppings || []).filter(t => t !== "Feltét nélkül");
+                        }
+                        renderMultiPersonInputs(name);
+                    },
+                    onCustomTextInput: (val) => {
+                        slotObj.customBuffetText = val;
+                        if (val.trim().length > 0 && Array.isArray(slotObj.toppings)) {
+                            slotObj.toppings = slotObj.toppings.filter(t => t !== "Feltét nélkül");
+                        }
+                    },
+                    onToggleTopping: (topName) => {
+                        if (!Array.isArray(slotObj.toppings)) slotObj.toppings = [];
+                        slotObj.toppings = slotObj.toppings.filter(t => t !== "Feltét nélkül");
+                        if (slotObj.toppings.includes(topName)) {
+                            slotObj.toppings = slotObj.toppings.filter(t => t !== topName);
+                        } else {
+                            slotObj.toppings.push(topName);
+                        }
+                        const hasCustom = (Array.isArray(slotObj.customExtras) && slotObj.customExtras.length > 0) ||
+                            !!(slotObj.customBuffetText && slotObj.customBuffetText.trim());
+                        if (slotObj.toppings.length === 0 && !hasCustom) {
+                            slotObj.toppings = ["Feltét nélkül"];
+                        }
+                        renderMultiPersonInputs(name);
+                    }
+                });
+            });
+        }
+
+        container.appendChild(box);
+    }
+
+    function renderMultiPersonInputs(name) {
+        let multiCustomContainer = document.getElementById('multi-custom-container');
+        multiCustomContainer.innerHTML = "";
+
+        if (isPartialToppingDish(name)) {
+            if (!personData[1]) personData[1] = createDefaultPersonData(name);
+            const p1 = personData[1];
+            if (!p1.fatType) p1.fatType = "Étolaj";
+
+            let box = document.createElement('div');
+            box.className = 'sub-person-box';
+            box.innerHTML = `
+                <div class="sub-person-header">
+                    <div class="sub-person-title">🍳 Közös adag beállítása (${selectedEggCount} db):</div>
+                </div>
+                <div class="section-title">Sütési állag</div>
+                <div class="options-grid doneness-row" id="doneness-grid-1"></div>
+                <div class="section-title" style="margin-top:8px;">🧂 Sózás</div>
+                <div class="options-grid" id="salt-grid-1"></div>
+                <div class="section-title" style="margin-top:8px;">🫙 Zsiradék (alap: étolaj)</div>
+                <div class="options-grid doneness-row" id="fat-grid-1"></div>
+                <div class="partial-slot-host"></div>
+            `;
+            multiCustomContainer.appendChild(box);
+
+            const dGrid = box.querySelector('#doneness-grid-1');
+            ["Sunny side up", "Átfordítva", "Átsütve"].forEach(state => {
+                const d = document.createElement('div');
+                d.className = 'opt-btn' + (p1.doneness === state ? ' selected' : '');
+                d.innerText = state;
+                d.addEventListener('click', () => {
+                    p1.doneness = state;
+                    renderMultiPersonInputs(name);
+                });
+                dGrid.appendChild(d);
+            });
+
+            const sGrid = box.querySelector('#salt-grid-1');
+            ["Normál só", "Só nélkül", "Extra sós"].forEach(saltVal => {
+                const d = document.createElement('div');
+                d.className = 'opt-btn' + (p1.salt === saltVal ? ' selected' : '');
+                d.innerText = saltVal;
+                d.addEventListener('click', () => {
+                    p1.salt = saltVal;
+                    renderMultiPersonInputs(name);
+                });
+                sGrid.appendChild(d);
+            });
+
+            const fGrid = box.querySelector('#fat-grid-1');
+            [
+                {val: "Étolaj", label: "Étolaj"},
+                {val: "Vaj", label: "🧈 Vaj"},
+                {val: "Olívaolaj", label: "🫒 Olívaolaj"}
+            ].forEach(fatOpt => {
+                const d = document.createElement('div');
+                d.className = 'opt-btn' + (p1.fatType === fatOpt.val ? ' selected' : '');
+                d.innerHTML = fatOpt.label;
+                d.addEventListener('click', () => {
+                    p1.fatType = fatOpt.val;
+                    renderMultiPersonInputs(name);
+                });
+                fGrid.appendChild(d);
+            });
+
+            renderPartialToppingConfig(box.querySelector('.partial-slot-host'), name, selectedEggCount);
+            updateModalEtaPreview();
+            return;
+        }
+
+        for (let p = 1; p <= selectedEggCount; p++) {
+            if (!personData[p]) {
+                personData[p] = createDefaultPersonData(name);
+            }
+            if (!personData[p].fatType) personData[p].fatType = "Étolaj";
+            if (!Array.isArray(personData[p].customExtras)) personData[p].customExtras = [];
+            personData[p].benedictToppings = getBenedictToppingsList(personData[p]);
+
+            const canGroup = isGroupableDish(name) && selectedEggCount >= 2;
+            const isInGroup = canGroup && sameGroupIndices.includes(p);
+
+            let box = document.createElement('div');
+            box.className = 'sub-person-box';
+            if (isInGroup) box.style.borderColor = '#60a5fa';
+
+            let groupBtnHtml = canGroup
+                ? `<button type="button" class="same-group-btn${isInGroup ? ' active' : ''}" data-group-p="${p}">${isInGroup ? '🔗 Egyforma ✓' : '🔗 Egyforma csoport'}</button>`
+                : '';
+
+            let innerHtml = `
+                <div class="sub-person-header">
+                    <div class="sub-person-title">🍳 ${p}. Darab / Adag beállítása:</div>
+                    ${groupBtnHtml}
+                </div>`;
+
+            if (name === 'Benedict') {
+                innerHtml += `
+                    <div class="section-title">Benedict feltétek (több is kombinálható)</div>
+                    <div class="options-grid" id="ben-grid-${p}" style="margin-bottom:8px;"></div>
+                    
+                    <div class="section-title">Bugyantott tojások száma</div>
+                    <div class="options-grid doneness-row" id="poached-count-grid-${p}" style="margin-bottom:8px;"></div>
+
+                    <div class="section-title">Hollandi mártás kérés</div>
+                    <div class="options-grid" id="ben-sauce-grid-${p}" style="margin-bottom:8px;"></div>
+
+                    <div class="section-title">Pékáru (English muffin vagy Gluténmentes bagett 🌾)</div>
+                    <div class="options-grid" id="ben-bread-grid-${p}"></div>
+                `;
+            } else if (name === 'Főtt tojás') {
+                innerHtml += `<div class="section-title">Főzési idő</div><div class="options-grid doneness-row" id="doneness-grid-${p}"></div>`;
+            } else if (name === 'Bugyantott tojás') {
+                // nincs extra
+            } else {
+                innerHtml += `<div class="section-title">Sütési állag</div><div class="options-grid doneness-row" id="doneness-grid-${p}"></div>`;
+            }
+
+            if (name !== 'Bugyantott tojás' && name !== 'Benedict') {
+                innerHtml += `<div class="section-title" style="margin-top:8px;">🧂 Sózás</div><div class="options-grid" id="salt-grid-${p}"></div>`;
+            }
+
+            if (name !== 'Bugyantott tojás' && name !== 'Benedict' && name !== 'Főtt tojás') {
+                innerHtml += `
+                    <div class="section-title" style="margin-top:8px;">🫙 Zsiradék (alap: étolaj)</div>
+                    <div class="options-grid doneness-row" id="fat-grid-${p}"></div>
+                `;
+            }
+
+            if (name === 'Egyedi tojás étel') {
+                innerHtml += `
+                    <div class="section-title" style="color:#facc15;">🥚 Egész tojás</div>
+                    <div class="options-grid numbers" id="whole-grid-${p}"></div>
+                    
+                    <div class="section-title" style="margin-top: 6px; color:#60a5fa;">⚪️ Csak Fehérje</div>
+                    <div class="options-grid numbers" id="white-grid-${p}"></div>
+                    
+                    <div class="section-title" style="margin-top: 6px; color:#fb923c;">🟠 Csak Sárgája</div>
+                    <div class="options-grid numbers" id="yellow-grid-${p}"></div>
+                `;
+            }
+
+            if (name !== 'Benedict' && name !== 'Bugyantott tojás' && name !== 'Főtt tojás') {
+                innerHtml += `<div class="picker-host-${p}"></div>`;
+            }
+
+            box.innerHTML = innerHtml;
+            multiCustomContainer.appendChild(box);
+
+            const grpBtn = box.querySelector(`[data-group-p="${p}"]`);
+            if (grpBtn) {
+                grpBtn.addEventListener('click', () => toggleSameGroupItem(p));
+            }
+
+            if (name !== 'Bugyantott tojás' && name !== 'Benedict') {
+                let sGrid = document.getElementById(`salt-grid-${p}`);
+                ["Normál só", "Só nélkül", "Extra sós"].forEach(saltVal => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].salt === saltVal;
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = saltVal;
+                    d.addEventListener('click', () => {
+                        personData[p].salt = saltVal;
+                        syncSameGroupFrom(p);
+                        renderMultiPersonInputs(currentItem);
+                    });
+                    sGrid.appendChild(d);
+                });
+            }
+
+            if (name !== 'Bugyantott tojás' && name !== 'Benedict' && name !== 'Főtt tojás') {
+                let fGrid = document.getElementById(`fat-grid-${p}`);
+                [
+                    {val: "Étolaj", label: "Étolaj"},
+                    {val: "Vaj", label: "🧈 Vaj"},
+                    {val: "Olívaolaj", label: "🫒 Olívaolaj"}
+                ].forEach(fatOpt => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].fatType === fatOpt.val;
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerHTML = fatOpt.label;
+                    d.addEventListener('click', () => {
+                        personData[p].fatType = fatOpt.val;
+                        syncSameGroupFrom(p);
+                        renderMultiPersonInputs(currentItem);
+                    });
+                    fGrid.appendChild(d);
+                });
+            }
+
+            if (name === 'Benedict') {
+                let bGrid = document.getElementById(`ben-grid-${p}`);
+                let currentBenList = personData[p].benedictToppings;
+
+                let simaBtn = document.createElement('div');
+                let isSimaSel = currentBenList.length === 0;
+                simaBtn.className = 'opt-btn ben-sima' + (isSimaSel ? ' selected' : '');
+                simaBtn.innerHTML = `🥯 Sima (Hús / Feltét nélkül)`;
+                simaBtn.addEventListener('click', () => {
+                    personData[p].benedictToppings = [];
+                    renderMultiPersonInputs('Benedict');
+                });
+                bGrid.appendChild(simaBtn);
+
+                benTop.forEach(t => {
+                    let d = document.createElement('div');
+                    let isSel = currentBenList.includes(t.name);
+                    d.className = `opt-btn ben-opt ${t.css}` + (isSel ? ' selected' : '');
+                    d.innerHTML = `${isSel ? '✓ ' : ''}${t.icon} ${t.name}`;
+                    d.addEventListener('click', () => {
+                        let list = personData[p].benedictToppings;
+                        if (list.includes(t.name)) {
+                            personData[p].benedictToppings = list.filter(item => item !== t.name);
+                        } else {
+                            personData[p].benedictToppings.push(t.name);
+                        }
+                        renderMultiPersonInputs('Benedict');
+                    });
+                    bGrid.appendChild(d);
+                });
+
+                let pGrid = document.getElementById(`poached-count-grid-${p}`);
+                ["1 db", "2 db", "3 db", "4 db"].forEach(pc => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].poachedCount === pc;
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = pc;
+                    d.addEventListener('click', function() {
+                        personData[p].poachedCount = pc;
+                        pGrid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                        updateModalEtaPreview();
+                    });
+                    pGrid.appendChild(d);
+                });
+
+                let sGrid = document.getElementById(`ben-sauce-grid-${p}`);
+                ["Hollandi mártással", "Hollandi nélkül", "Extra hollandi"].forEach(sVal => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].benedictSauce === sVal;
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = sVal;
+                    d.addEventListener('click', function() {
+                        personData[p].benedictSauce = sVal;
+                        sGrid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                    sGrid.appendChild(d);
+                });
+
+                let brGrid = document.getElementById(`ben-bread-grid-${p}`);
+                ["English muffin", "Muffin nélkül", "Gluténmentes bagett"].forEach(brVal => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].breadType === brVal;
+                    d.className = 'opt-btn' + (brVal.includes('Gluténmentes') ? ' ben-gf' : '') + (isSel ? ' selected' : '');
+                    d.innerHTML = brVal.includes('Gluténmentes') ? 'Gluténmentes bagett 🌾' : brVal;
+                    d.addEventListener('click', function() {
+                        personData[p].breadType = brVal;
+                        brGrid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                    brGrid.appendChild(d);
+                });
+
+            } else if (name === 'Főtt tojás') {
+                let dGrid = document.getElementById(`doneness-grid-${p}`);
+                ["3 perc", "6 perc", "10 perc", "12 perc"].forEach(time => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].doneness === time;
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = time;
+                    d.addEventListener('click', function() {
+                        personData[p].doneness = time;
+                        dGrid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                        updateModalEtaPreview();
+                    });
+                    dGrid.appendChild(d);
+                });
+            } else if (name !== 'Bugyantott tojás') {
+                let dGrid = document.getElementById(`doneness-grid-${p}`);
+                let states = ["Lágy (Soft)", "Közepes", "Well done"];
+
+                states.forEach(state => {
+                    let d = document.createElement('div');
+                    let isSel = personData[p].doneness === state;
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = state;
+                    d.addEventListener('click', () => {
+                        personData[p].doneness = state;
+                        syncSameGroupFrom(p);
+                        renderMultiPersonInputs(currentItem);
+                    });
+                    dGrid.appendChild(d);
+                });
+            }
+
+            if (name === 'Egyedi tojás étel') {
+                let whGrid = document.getElementById(`whole-grid-${p}`);
+                for (let i = 0; i <= 10; i++) {
+                    let d = document.createElement('div');
+                    let isSel = (personData[p].whole === i);
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = i;
+                    d.addEventListener('click', () => {
+                        personData[p].whole = i;
+                        syncSameGroupFrom(p);
+                        renderMultiPersonInputs(currentItem);
+                    });
+                    whGrid.appendChild(d);
+                }
+
+                let wGrid = document.getElementById(`white-grid-${p}`);
+                for (let i = 0; i <= 10; i++) {
+                    let d = document.createElement('div');
+                    let isSel = (personData[p].white === i);
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = i;
+                    d.addEventListener('click', () => {
+                        personData[p].white = i;
+                        syncSameGroupFrom(p);
+                        renderMultiPersonInputs(currentItem);
+                    });
+                    wGrid.appendChild(d);
+                }
+
+                let yGrid = document.getElementById(`yellow-grid-${p}`);
+                for (let i = 0; i <= 10; i++) {
+                    let d = document.createElement('div');
+                    let isSel = (personData[p].yellow === i);
+                    d.className = 'opt-btn' + (isSel ? ' selected' : '');
+                    d.innerText = i;
+                    d.addEventListener('click', () => {
+                        personData[p].yellow = i;
+                        syncSameGroupFrom(p);
+                        renderMultiPersonInputs(currentItem);
+                    });
+                    yGrid.appendChild(d);
+                }
+            }
+
+            if (name !== 'Benedict' && name !== 'Bugyantott tojás' && name !== 'Főtt tojás') {
+                const host = box.querySelector(`.picker-host-${p}`);
+                renderToppingPickerBlock(host, {
+                    toppingsArr: personData[p].toppings,
+                    customExtrasArr: personData[p].customExtras,
+                    customBuffetOpen: personData[p].customBuffetOpen,
+                    customBuffetText: personData[p].customBuffetText,
+                    onQuickAll: () => setAllToppings(p),
+                    onQuickVeg: () => setOnlyVeg(p),
+                    onQuickNone: () => setNoToppings(p),
+                    onToggleCustomBox: () => toggleCustomBuffet(p),
+                    onTogglePreset: (extraName) => toggleCustomPreset(p, extraName),
+                    onCustomTextInput: (val) => updateCustomBuffetText(p, val),
+                    onToggleTopping: (topName) => togglePersonTopping(p, topName)
+                });
+            }
+        }
+
+        updateModalEtaPreview();
+    }
+
+    function toggleCustomBuffet(p) {
+        if (!personData[p]) personData[p] = createDefaultPersonData(currentItem);
+        personData[p].customBuffetOpen = !personData[p].customBuffetOpen;
+        syncSameGroupFrom(p);
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function toggleCustomPreset(p, extraName) {
+        if (!personData[p]) personData[p] = createDefaultPersonData(currentItem);
+        if (!Array.isArray(personData[p].customExtras)) personData[p].customExtras = [];
+
+        if (personData[p].customExtras.includes(extraName)) {
+            personData[p].customExtras = personData[p].customExtras.filter(x => x !== extraName);
+        } else {
+            personData[p].customExtras.push(extraName);
+            personData[p].toppings = (personData[p].toppings || []).filter(t => t !== "Feltét nélkül");
+        }
+        syncSameGroupFrom(p);
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function updateCustomBuffetText(p, val) {
+        if (!personData[p]) personData[p] = createDefaultPersonData(currentItem);
+        personData[p].customBuffetText = val;
+        if (val.trim().length > 0 && Array.isArray(personData[p].toppings)) {
+            personData[p].toppings = personData[p].toppings.filter(t => t !== "Feltét nélkül");
+        }
+        syncSameGroupFrom(p);
+    }
+
+    function setAllToppings(p) {
+        personData[p].toppings = getStandardAllToppingsNames();
+        syncSameGroupFrom(p);
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function setOnlyVeg(p) {
+        personData[p].toppings = getStandardVegNames();
+        syncSameGroupFrom(p);
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function setNoToppings(p) {
+        personData[p].toppings = ["Feltét nélkül"];
+        personData[p].customExtras = [];
+        personData[p].customBuffetText = "";
+        personData[p].customBuffetOpen = false;
+        syncSameGroupFrom(p);
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function togglePersonTopping(p, name) {
+        if (!personData[p].toppings) personData[p].toppings = [];
+        personData[p].toppings = personData[p].toppings.filter(t => t !== "Feltét nélkül");
+        
+        if (personData[p].toppings.includes(name)) {
+            personData[p].toppings = personData[p].toppings.filter(t => t !== name);
+        } else {
+            personData[p].toppings.push(name);
+        }
+        const hasCustom = (Array.isArray(personData[p].customExtras) && personData[p].customExtras.length > 0) ||
+            !!(personData[p].customBuffetText && personData[p].customBuffetText.trim());
+        if (personData[p].toppings.length === 0 && !hasCustom) {
+            personData[p].toppings = ["Feltét nélkül"];
+        }
+        syncSameGroupFrom(p);
+        renderMultiPersonInputs(currentItem);
+    }
+
+    function closeModal() { 
+        document.getElementById('itemModal').style.display = 'none'; 
+        editingOrderId = null; 
+        currentCartItems = [];
+        swapTargetIndex = null;
+        swapKeepToppings = true;
+        sameGroupIndices = [];
+        currentItem = "";
+        isSosOrder = false;
+        isRoomServiceOrder = false;
+    }
+    
+    function saveOrderToKitchen() {
+        requestWakeLock();
+        if (currentItem && swapTargetIndex === null) {
+            syncCurrentItemIntoCart();
+        }
+
+        if (currentCartItems.length === 0) {
+            alert("Kérlek válassz ki legalább egy ételt a listából!");
+            return;
+        }
+
+        let customNote = document.getElementById('order-note').value.trim();
+        let combinedHtml = "";
+
+        currentCartItems.forEach(cartItem => {
+            if (cartItem.name === 'Benedict') {
+                combinedHtml += `<div style="margin: 4px 0;">${cartItem.structuredLines.join('')}</div>`;
+            } else {
+                combinedHtml += `
+                    <div class="kitchen-highlight-box" style="background: rgba(0, 0, 0, 0.25); border-left: 5px solid #d4af37;">
+                        <div class="kitchen-item-title">🍳 ${cartItem.name} (${cartItem.count} db)</div>
+                        <div style="margin-top: 3px;">${cartItem.structuredLines.join('')}</div>
+                    </div>`;
+            }
+        });
+
+        let mainTitle = currentCartItems.length === 1 ? currentCartItems[0].name : "📝 Többtételes rendelés";
+        if (isRoomServiceOrder) mainTitle = "🛎️ Szobaszerviz: " + mainTitle;
+        if (isSosOrder) mainTitle = "🚨 S.O.S. RENDELÉS: " + mainTitle;
+
+        let nowTs = Date.now();
+        let todayKey = getTodayKey(new Date(nowTs));
+        if (editingOrderId !== null) {
+            let existingOrder = activeOrders.find(o => o.id === editingOrderId);
+            if (existingOrder) {
+                const clonedItems = JSON.parse(JSON.stringify(currentCartItems));
+                existingOrder.item = mainTitle;
+                existingOrder.toppings = combinedHtml;
+                existingOrder.customNote = customNote;
+                existingOrder.cartItems = clonedItems;
+                existingOrder.isSos = isSosOrder;
+                existingOrder.isRoomService = isRoomServiceOrder;
+                existingOrder.poachedAddedAt = nowTs;
+                existingOrder.targetTimestamp = calculateTargetTimestampForOrder(
+                    clonedItems,
+                    isSosOrder,
+                    isRoomServiceOrder,
+                    nowTs,
+                    existingOrder.id
+                );
+            }
+        } else {
+            const clonedItems = JSON.parse(JSON.stringify(currentCartItems));
+            let newOrder = {
+                id: orderCounter++,
+                dateKey: todayKey,
+                timestamp: nowTs,
+                targetTimestamp: calculateTargetTimestampForOrder(
+                    clonedItems,
+                    isSosOrder,
+                    isRoomServiceOrder,
+                    nowTs,
+                    null
+                ),
+                poachedAddedAt: nowTs,
+                item: mainTitle,
+                toppings: combinedHtml,
+                customNote: customNote,
+                cartItems: clonedItems,
+                isSos: isSosOrder,
+                isRoomService: isRoomServiceOrder
+            };
+            activeOrders.push(newOrder);
+        }
+        
+        saveState();
+        document.getElementById('order-note').value = ""; 
+        closeModal(); 
+        renderOrders();
+        if (document.getElementById('stats-box').style.display === 'block') {
+            refreshStatsPanel();
+        }
+    }
+    
+    function removeOrder(id) {
+        let index = activeOrders.findIndex(o => o.id === id);
+        if (index !== -1) {
+            let finishedOrder = activeOrders.splice(index, 1)[0];
+            finishedOrder.totalDurationSec = Math.floor((Date.now() - finishedOrder.timestamp) / 1000);
+            completedOrdersLog.push(finishedOrder);
+            saveState();
+            renderOrders();
+            if (document.getElementById('stats-box').style.display === 'block') {
+                refreshStatsPanel();
+            }
+        }
+    }
+
+    function editOrder(id) {
+        let orderToEdit = activeOrders.find(o => o.id === id);
+        if (!orderToEdit) return;
+        openModal(orderToEdit.item.replace('🛎️ Szobaszerviz: ', '').replace('🚨 S.O.S. RENDELÉS: ', ''), orderToEdit);
+    }
+
+    function undoLastOrder() {
+        if (completedOrdersLog.length > 0) {
+            let lastOrder = completedOrdersLog.pop();
+            activeOrders.push(lastOrder);
+            saveState();
+            renderOrders();
+            refreshStatsPanel();
+        } else {
+            alert("Nincs mit visszavonni!");
+        }
+    }
+
+    function clearAllData() {
+        if (confirm("Biztosan törölni szeretnéd a mai összes aktív/kiadott rendelést? (A már elmentett napok az előzményekben maradnak.)")) {
+            activeOrders = [];
+            completedOrdersLog = [];
+            orderCounter = 1;
+            manualAckBeforeMs = 0;
+            saveState();
+            renderOrders();
+            refreshStatsPanel();
+        }
+    }
+
+    function getOrderPoachedCount(order) {
+        let count = 0;
+        if (!order || !Array.isArray(order.cartItems)) return count;
+        order.cartItems.forEach(cartItem => {
+            if (cartItem.name === 'Benedict') {
+                for (let p = 1; p <= (cartItem.count || 1); p++) {
+                    let pInfo = (cartItem.personData && cartItem.personData[p]) || {};
+                    count += parseInt(pInfo.poachedCount || '1 db', 10) || 1;
+                }
+            } else if (cartItem.name === 'Bugyantott tojás') {
+                count += (cartItem.count || 1);
+            }
+        });
+        return count;
+    }
+
+    function getPoachedBreakdown(nowMs) {
+        let totalPoached = 0;
+        let newlyAddedCount = 0;
+
+        activeOrders.forEach(order => {
+            let orderPoached = getOrderPoachedCount(order);
+            if (orderPoached <= 0) return;
+            totalPoached += orderPoached;
+
+            let addedAt = order.poachedAddedAt || order.timestamp || 0;
+            let isWithinWindow = (nowMs - addedAt) < NEW_POACHED_WINDOW_MS;
+            let isAfterManualAck = addedAt > manualAckBeforeMs;
+
+            if (isWithinWindow && isAfterManualAck) {
+                newlyAddedCount += orderPoached;
+            }
+        });
+
+        let earlierCount = Math.max(0, totalPoached - newlyAddedCount);
+        return { totalPoached, earlierCount, newlyAddedCount };
+    }
+
+    function markNewPoachedInWater() {
+        manualAckBeforeMs = Date.now();
+        saveState();
+        renderOrders();
+    }
+
+    function renderLiveBatchBar() {
+        const bar = document.getElementById('live-batch-bar');
+        if (!bar) return;
+
+        if (activeOrders.length === 0) {
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+            return;
+        }
+
+        let nowMs = Date.now();
+        let poachedInfo = getPoachedBreakdown(nowMs);
+
+        let otherCounts = {};
+        activeOrders.forEach(order => {
+            if (!Array.isArray(order.cartItems)) return;
+            order.cartItems.forEach(cartItem => {
+                if (cartItem.name !== 'Benedict' && cartItem.name !== 'Bugyantott tojás') {
+                    otherCounts[cartItem.name] = (otherCounts[cartItem.name] || 0) + (cartItem.count || 1);
+                }
+            });
+        });
+
+        let mainParts = [];
+        if (poachedInfo.totalPoached > 0) {
+            mainParts.push(`🪺 Bugyantott tojás: <b>${poachedInfo.totalPoached} db</b>`);
+        }
+        Object.keys(otherCounts).forEach(dishName => {
+            mainParts.push(`${dishName}: <b>${otherCounts[dishName]} db</b>`);
+        });
+
+        if (mainParts.length === 0) {
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+            return;
+        }
+
+        let splitHtml = "";
+        if (poachedInfo.totalPoached > 0) {
+            let waterBtnHtml = poachedInfo.newlyAddedCount > 0
+                ? `<button type="button" class="btn-in-water" onclick="markNewPoachedInWater()">Vízben ✓</button>`
+                : '';
+            splitHtml = `
+                <div class="poached-split-row">
+                    <span class="poached-split">Korábbi: <span class="prev-tag">${poachedInfo.earlierCount} db</span> &nbsp;•&nbsp; Új bejött (60 mp): <span class="new-tag">+${poachedInfo.newlyAddedCount} db</span></span>
+                    ${waterBtnHtml}
+                </div>`;
+        }
+
+        bar.style.display = 'block';
+        bar.innerHTML = mainParts.join(' &nbsp;|&nbsp; ') + splitHtml;
+    }
+    
+    function renderOrders() {
+        updateDateBar();
+        let c = document.getElementById('orders-container');
+        document.getElementById('order-count').innerText = activeOrders.length;
+        renderLiveBatchBar();
+
+        if (activeOrders.length === 0) { 
+            c.innerHTML = '<p style="color: #8f9e77; font-style: italic;">Nincs aktív rendelés a konyhán.</p>'; 
+            return; 
+        }
+        c.innerHTML = "";
+
+        const nowMs = Date.now();
+        const sortedOrders = computeSortedActiveOrders();
+        const etaMap = computeOrderEtaMap(nowMs);
+
+        sortedOrders.forEach(o => {
+            let diffSec = Math.floor((nowMs - o.timestamp) / 1000);
+            let mins = Math.floor(diffSec / 60);
+            let secs = diffSec % 60;
+            let timeStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            const etaInfo = etaMap[o.id] || {
+                targetStr: formatClockHM(o.timestamp + 210000),
+                remainingSec: 210,
+                isLate: false,
+                isLastMinute: false,
+                ordersAhead: 0
+            };
+
+            let etaBadgeClass = "order-eta-badge";
+            let etaText = "";
+
+            if (etaInfo.isLate) {
+                etaBadgeClass += " eta-late";
+                const overSec = Math.abs(etaInfo.remainingSec);
+                const overMins = Math.floor(overSec / 60);
+                const overRemSecs = overSec % 60;
+                etaText = overMins > 0
+                    ? `+${overMins} perc${overRemSecs > 0 ? ` ${overRemSecs}mp` : ""}`
+                    : `+00:${overRemSecs.toString().padStart(2, '0')}`;
+            } else if (etaInfo.isLastMinute) {
+                etaBadgeClass += " eta-last-min";
+                etaText = `⚠️ Utolsó 1p (${etaInfo.remainingSec}mp)`;
+            } else {
+                const remMins = Math.max(1, Math.ceil(etaInfo.remainingSec / 60));
+                etaText = `~${remMins} perc`;
+            }
+            
+            let cardClass = "age-white";
+            if (o.isSos) cardClass = "is-sos";
+            else if (o.isRoomService) cardClass = "is-room";
+            else {
+                if (etaInfo.isLate) cardClass = "age-red";
+                else if (etaInfo.isLastMinute) cardClass = "age-yellow";
+                else cardClass = "age-white";
+            }
+
+            let badges = getOrderDietBadges(o);
+            let badgesHtml = badges.length > 0 ? `<div class="diet-badges-row">${badges.join('')}</div>` : "";
+            let toppingsSectionHtml = o.toppings !== "" ? `<div>${o.toppings}</div>` : "";
+            let noteHtml = o.customNote ? `<div style="background:#451a03; border: 1px solid #f59e0b; padding: 7px 10px; border-radius: 6px; margin-top: 6px; color:#fde047; font-weight:900; font-size:14px;">✍️ Extra / Megjegyzés: ${o.customNote}</div>` : "";
+
+            c.innerHTML += `
+                <div class="order-card ${cardClass}">
+                    <div class="paper-header">
+                        <span class="paper-logo">⚜️</span>
+                        <span class="paper-name">Hotel Vinifera • Wine & Spa</span>
+                    </div>
+                    <div class="order-info-row">
+                        <span class="order-id">#${o.id} Rendelés</span>
+                        <div class="time-badges-wrap">
+                            <span class="order-time-badge">⏱️ ${timeStr}</span>
+                            <span class="order-target-badge">🎯 ${etaInfo.targetStr}</span>
+                            <span class="${etaBadgeClass}">${etaText}</span>
+                        </div>
+                    </div>
+                    <div class="order-body">
+                        <h3>${o.item}</h3>
+                        ${badgesHtml}
+                        ${toppingsSectionHtml}
+                        ${noteHtml}
+                    </div>
+                    <div class="order-footer-action">
+                        <button type="button" class="btn-edit" onclick="editOrder(${o.id})">Módosítás</button>
+                        <button type="button" class="btn-done" onclick="removeOrder(${o.id})">Kiadva ✓</button>
+                    </div>
+                    <div class="paper-footer">
+                        H-8230 Balatonfüred, Mikes Kelemen u. 21. • +36 87 866 000
+                    </div>
+                </div>`;
+        });
+    }
+
+    setInterval(() => { if(activeOrders.length > 0) renderOrders(); }, 1000);
+
+    function toggleAllergenBox() {
+        let box = document.getElementById('allergen-box');
+        if (!box) return;
+        box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function summarizeOrdersList(ordersArr) {
+        let summaryCount = {};
+        let benedictPoachedEggs = 0;
+        let standalonePoachedEggs = 0;
+        let totalOrders = ordersArr.length;
+
+        ordersArr.forEach(order => {
+            if (order.cartItems) {
+                order.cartItems.forEach(cartItem => {
+                    let baseName = cartItem.name;
+                    if (baseName === 'Benedict' && cartItem.personData) {
+                        for (let p = 1; p <= (cartItem.count || 1); p++) {
+                            let pInfo = (cartItem.personData && cartItem.personData[p]) || {};
+                            let bList = getBenedictToppingsList(pInfo);
+                            let bType = bList.length > 0 ? bList.join(' + ') : 'Sima (Hús nélkül)';
+                            let bCountStr = pInfo.poachedCount || '1 db';
+                            let bNum = parseInt(bCountStr) || 1;
+                            let subKey = `Benedict (${bType})`;
+                            summaryCount[subKey] = (summaryCount[subKey] || 0) + 1;
+                            benedictPoachedEggs += bNum;
+                        }
+                    } else if (baseName === 'Bugyantott tojás') {
+                        let qty = cartItem.count || 1;
+                        summaryCount['Bugyantott tojás'] = (summaryCount['Bugyantott tojás'] || 0) + qty;
+                        standalonePoachedEggs += qty;
+                    } else {
+                        let cleanName = baseName.replace(/ \(.*\)/, '');
+                        summaryCount[cleanName] = (summaryCount[cleanName] || 0) + (cartItem.count || 1);
+                    }
+                });
+            }
+        });
+
+        return {
+            totalOrders,
+            summaryCount,
+            benedictPoachedEggs,
+            standalonePoachedEggs,
+            totalPoachedEggs: benedictPoachedEggs + standalonePoachedEggs
+        };
+    }
+
+    function saveCurrentDayToHistory() {
+        const allTodayOrders = [...completedOrdersLog, ...activeOrders];
+        if (allTodayOrders.length === 0) {
+            alert("Ma még nincs menthető rendelés.");
+            return;
+        }
+        const now = new Date();
+        const dateKey = getTodayKey(now);
+        const label = formatHungarianFullDate(now);
+        const stats = summarizeOrdersList(allTodayOrders);
+
+        const record = {
+            dateKey,
+            label,
+            savedAt: formatClockHM(now.getTime()),
+            orderCount: allTodayOrders.length,
+            summaryCount: stats.summaryCount,
+            benedictPoachedEggs: stats.benedictPoachedEggs,
+            standalonePoachedEggs: stats.standalonePoachedEggs,
+            totalPoachedEggs: stats.totalPoachedEggs
+        };
+
+        const existingIdx = savedDaysHistory.findIndex(d => d.dateKey === dateKey);
+        if (existingIdx !== -1) {
+            savedDaysHistory[existingIdx] = record;
+        } else {
+            savedDaysHistory.push(record);
+        }
+        savedDaysHistory.sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+        saveState();
+        refreshStatsPanel();
+        alert(`Elmentve az előzményekbe: ${label} (${record.orderCount} rendelés).`);
+    }
+
+    function deleteSavedDay(dateKey) {
+        if (!confirm("Törlöd ezt a mentett napot az előzményekből?")) return;
+        savedDaysHistory = savedDaysHistory.filter(d => d.dateKey !== dateKey);
+        saveState();
+        refreshStatsPanel();
+    }
+
+    function renderOrdersChart() {
+        const chartEl = document.getElementById('orders-chart-container');
+        if (!chartEl) return;
+
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        const todayOrdersCount = [...completedOrdersLog, ...activeOrders].length;
+
+        const pointsMap = {};
+        savedDaysHistory.forEach(rec => {
+            pointsMap[rec.dateKey] = {
+                key: rec.dateKey,
+                shortLabel: rec.dateKey.slice(5),
+                count: rec.orderCount || 0
+            };
+        });
+        if (todayOrdersCount > 0 || !pointsMap[todayKey]) {
+            pointsMap[todayKey] = {
+                key: todayKey,
+                shortLabel: `${todayKey.slice(5)} (Ma)`,
+                count: todayOrdersCount
+            };
+        }
+
+        const points = Object.values(pointsMap).sort((a, b) => a.key.localeCompare(b.key)).slice(-14);
+        if (points.length === 0) {
+            chartEl.innerHTML = `<div style="color:#8f9e77; font-size:12px;">Még nincs diagram-adat.</div>`;
+            return;
+        }
+
+        const maxVal = Math.max(1, ...points.map(p => p.count));
+        chartEl.innerHTML = points.map(pt => {
+            const pct = Math.max(8, Math.round((pt.count / maxVal) * 100));
+            return `
+                <div class="chart-col">
+                    <div class="chart-val">${pt.count}</div>
+                    <div class="chart-bar" style="height: ${pct}%;"></div>
+                    <div class="chart-lbl">${pt.shortLabel}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderSavedDaysHistory() {
+        const listEl = document.getElementById('saved-days-list');
+        if (!listEl) return;
+
+        if (!Array.isArray(savedDaysHistory) || savedDaysHistory.length === 0) {
+            listEl.innerHTML = `<p style="color:#8f9e77; font-size:12px; font-style:italic;">Még nincs elmentett nap. A fenti gombbal elmentheted a mai napot.</p>`;
+            return;
+        }
+
+        const ordered = [...savedDaysHistory].reverse();
+        listEl.innerHTML = ordered.map(rec => {
+            const itemsSummary = Object.keys(rec.summaryCount || {}).length > 0
+                ? Object.entries(rec.summaryCount).map(([k, v]) => `${k}: <b>${v}</b>`).join(' • ')
+                : 'Nincs tételbontás';
+            return `
+                <div class="history-day-card">
+                    <div class="history-day-top">
+                        <span>📅 ${rec.label}</span>
+                        <span>${rec.orderCount} rendelés</span>
+                    </div>
+                    <div style="color:#cbd5e1; margin-top:4px; line-height:1.4;">${itemsSummary}</div>
+                    <div style="color:#a3b18a; margin-top:3px; font-size:11px;">🪺 Bugyantott tojás összesen: <b>${rec.totalPoachedEggs || 0} db</b> • Mentve: ${rec.savedAt || ""}</div>
+                    <div class="history-day-actions">
+                        <button type="button" onclick="deleteSavedDay('${rec.dateKey}')">🗑️ Nap törlése</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function refreshStatsPanel() {
+        updateDateBar();
+        let l = document.getElementById('stats-list');
+        let pBox = document.getElementById('poached-summary');
+        let dateLbl = document.getElementById('stats-date-label');
+        if (dateLbl) dateLbl.innerText = formatHungarianFullDate(new Date());
+
+        l.innerHTML = "";
+        let allItems = [...completedOrdersLog, ...activeOrders];
+        if (allItems.length === 0) { 
+            l.innerHTML = '<li>Még nincs adat ma.</li>'; 
+            pBox.style.display = 'none';
+        } else {
+            const stats = summarizeOrdersList(allItems);
+            for (let itemName in stats.summaryCount) {
+                l.innerHTML += `<li style="margin-bottom:8px; font-weight:bold; color:#d4af37;">${itemName}: <span style="color:#22c55e; font-size:16px;">${stats.summaryCount[itemName]} db</span> összesen</li>`;
+            }
+
+            pBox.style.display = 'block';
+            pBox.innerHTML = `
+                <div style="color:#d4af37; font-weight:bold; margin-bottom:4px;">🪺 Bugyantott tojás számláló:</div>
+                <div>• Benedicthez adva: <b style="color:#38bdf8;">${stats.benedictPoachedEggs} db</b></div>
+                <div>• Külön (Bugyantott tojás): <b style="color:#facc15;">${stats.standalonePoachedEggs} db</b></div>
+                <div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(163,177,138,0.3); font-size:15px;">
+                    👉 <b>Bugyantott tojás összesen: <span style="color:#22c55e;">${stats.totalPoachedEggs} db</span></b>
+                </div>
+            `;
+        }
+
+        renderOrdersChart();
+        renderSavedDaysHistory();
+    }
+
+    function toggleStats() {
+        let b = document.getElementById('stats-box');
+        if (b.style.display === 'block') { b.style.display = 'none'; return; }
+        b.style.display = 'block';
+        refreshStatsPanel();
+    }
+
+    document.querySelectorAll('.grid-menu .btn-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const dish = btn.getAttribute('data-dish');
+            if (dish) openModal(dish);
+        });
+    });
+
+    document.querySelectorAll('.modal-menu-grid .modal-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.getAttribute('data-item');
+            if (item) switchModalItem(item);
+        });
+    });
+
+    loadState();
+    updateDateBar();
+    renderOrders();
+    requestWakeLock();
+</script>
+</body>
+</html>
